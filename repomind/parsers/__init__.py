@@ -4,6 +4,7 @@ from pathlib import Path
 
 from repomind.models import ParseResult
 from repomind.parsers.base import StructuralParser
+from repomind.parsers.config import CONFIG_INTELLIGENCE_EXTENSIONS, ConfigParser
 from repomind.parsers.fallback import FallbackParser, PlainTextParser
 from repomind.parsers.go import GoManifestParser, GoParser
 from repomind.parsers.javascript import JavaScriptParser
@@ -35,6 +36,7 @@ class ParserRegistry:
             self.backend_by_language[language] = type(parser).__name__
         self._plain = PlainTextParser()
         self._go_manifest = GoManifestParser()
+        self._config = ConfigParser()
 
     @property
     def supported_languages(self) -> tuple[str, ...]:
@@ -55,7 +57,12 @@ class ParserRegistry:
             source = path.read_text(encoding="utf-8", errors="replace")
         except OSError as exc:
             return ParseResult(parse_error=f"Unable to read: {exc}")
-        parser = self._go_manifest if path.name in {"go.mod", "go.work"} else self._by_language.get(language, self._plain)
+        if path.name in {"go.mod", "go.work"}:
+            parser: StructuralParser = self._go_manifest
+        elif path.suffix.lower() in CONFIG_INTELLIGENCE_EXTENSIONS:
+            parser = self._config
+        else:
+            parser = self._by_language.get(language, self._plain)
         try:
             return parser.parse(path, relative_path, source)
         except (RecursionError, MemoryError) as exc:

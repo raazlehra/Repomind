@@ -385,11 +385,18 @@ Conservative fallback extraction:
 
 - Java, Rust, C#, C, and C++
 
-Bounded local Go extraction (unpublished b14 Stage A):
+Bounded local Go extraction (b14 Stage A):
 
 - Package clauses, imports, declarations, local module/workspace relationships,
   package test evidence and package command planning. This is not a Go type checker,
   build-system evaluator, call graph, runtime-coverage measurement or command executor.
+
+Bounded configuration intelligence (b14 Stage B, see [docs/B14_CONFIG_INTELLIGENCE.md](docs/B14_CONFIG_INTELLIGENCE.md)):
+
+- JSON, JSONL, YAML, YML, TOML, and XML explicit schema/file references, manifest links
+  (`tsconfig.json`, `package.json`, `docker-compose*.yml`, `pyproject.toml`, `Cargo.toml`,
+  `pom.xml`), and source-anchored Python/JS readers without network access, unsafe YAML/XML
+  constructs, or guessing from arbitrary string literals.
 
 Additional basic file recognition:
 

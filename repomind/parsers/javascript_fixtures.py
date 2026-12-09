@@ -22,6 +22,7 @@ MAX_FIXTURE_EXPRESSION_DEPTH = 32
 MAX_FIXTURE_SCOPE_DEPTH = 128
 
 _FIXTURE_SUFFIXES = frozenset({".json", ".jsonl"})
+_CONFIG_READER_SUFFIXES = frozenset({".yaml", ".yml", ".toml", ".xml"})
 _NODE_FS_READERS = frozenset({"readFile", "readFileSync"})
 _FUNCTION_TYPES = frozenset(
     {
@@ -169,7 +170,10 @@ class _FixtureExtractor:
             if not isinstance(value, _StaticPath):
                 continue
             target = value.value.as_posix()
-            if value.value.suffix.lower() not in _FIXTURE_SUFFIXES or target in seen:
+            suffix = value.value.suffix.lower()
+            is_fixture = suffix in _FIXTURE_SUFFIXES
+            is_config_reader = suffix in _CONFIG_READER_SUFFIXES
+            if (not is_fixture and not is_config_reader) or target in seen:
                 continue
             if len(edges) >= MAX_FIXTURE_REFERENCES:
                 raise _AbortFixtureAnalysis
@@ -177,15 +181,19 @@ class _FixtureExtractor:
             local_reader = binding.imported.role == "reader:local"
             edges.append(
                 EdgeCandidate(
-                    "fixture-reference",
+                    "fixture-reference" if is_fixture else "config-reader",
                     None,
                     target,
                     int(node.start_point[0]) + 1,
                     binding.imported.confidence,
                     (
                         "AST-proven static path argument to imported read* function"
-                        if local_reader
-                        else "AST-proven source-anchored node:fs fixture path"
+                        if is_fixture and local_reader
+                        else (
+                            "AST-proven source-anchored node:fs fixture path"
+                            if is_fixture
+                            else "AST-proven source-anchored node:fs config path"
+                        )
                     ),
                 )
             )

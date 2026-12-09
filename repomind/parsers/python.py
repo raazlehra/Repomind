@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 import ast
+import posixpath
 from pathlib import Path
 from typing import Any
 
 from repomind.models import EdgeCandidate, ImportRecord, ParseResult, Route, Symbol
+from repomind.parsers.config import is_config_intelligence_path, sanitize_config_target
+
+_MAX_PYTHON_PATH_EXPR_DEPTH = 8
 
 
 def _name(node: ast.AST) -> str:
@@ -67,6 +71,13 @@ class _PythonVisitor(ast.NodeVisitor):
         self.result = result
         self.parents: list[str] = []
         self.current_callable: list[str] = []
+        self._path_vars: list[dict[str, str | None]] = [{}]
+
+    def _current_path_vars(self) -> dict[str, str | None]:
+        merged: dict[str, str | None] = {}
+        for scope in self._path_vars:
+            merged.update(scope)
+        return merged
 
     def _qualified(self, name: str) -> str:
         return ".".join([*self.parents, name])
@@ -137,8 +148,10 @@ class _PythonVisitor(ast.NodeVisitor):
         )
         self._extract_routes(node, qualified)
         self.current_callable.append(qualified)
+        self._path_vars.append({})
         # Visit decorators/defaults and body while preserving the callable scope.
         self.generic_visit(node)
+        self._path_vars.pop()
         self.current_callable.pop()
 
     def _extract_routes(self, node: ast.FunctionDef | ast.AsyncFunctionDef, qualified: str) -> None:
@@ -174,7 +187,43 @@ class _PythonVisitor(ast.NodeVisitor):
                     f"call expression {target}",
                 )
             )
+        self._extract_config_reader(node)
         self.generic_visit(node)
+
+    def _extract_config_reader(self, node: ast.Call) -> None:
+        lineno = getattr(node, "lineno", None)
+        path_expr: ast.AST | None = None
+        call_label = ""
+        if isinstance(node.func, ast.Name) and node.func.id == "open" and node.args:
+            path_expr = node.args[0]
+            call_label = "open"
+        elif isinstance(node.func, ast.Attribute):
+            attr = node.func.attr
+            receiver = _name(node.func.value)
+            if attr in {"read_text", "read_bytes", "open"}:
+                path_expr = node.func.value
+                call_label = f"Path.{attr}"
+            elif attr == "parse" and receiver.endswith(("ET", "ElementTree")) and node.args:
+                path_expr = node.args[0]
+                call_label = "ElementTree.parse"
+        if path_expr is None:
+            return
+        resolved = _static_python_path(path_expr, 0, self._current_path_vars())
+        if resolved is None or not is_config_intelligence_path(resolved):
+            return
+        safe_target = sanitize_config_target(resolved)
+        if safe_target is None:
+            return
+        self.result.edges.append(
+            EdgeCandidate(
+                "config-reader",
+                None,
+                safe_target,
+                lineno,
+                0.9,
+                f"python-reader:{call_label}->{safe_target}",
+            )
+        )
 
     def visit_Assign(self, node: ast.Assign) -> None:
         if not self.parents and not self.current_callable:
@@ -191,6 +240,10 @@ class _PythonVisitor(ast.NodeVisitor):
                             True,
                         )
                     )
+        resolved_rhs = _static_python_path(node.value, 0, self._current_path_vars())
+        for target in node.targets:
+            if isinstance(target, ast.Name):
+                self._path_vars[-1][target.id] = resolved_rhs
         self.generic_visit(node)
 
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None:
@@ -212,4 +265,103 @@ class _PythonVisitor(ast.NodeVisitor):
                     True,
                 )
             )
+        if isinstance(node.target, ast.Name):
+            self._path_vars[-1][node.target.id] = (
+                _static_python_path(node.value, 0, self._current_path_vars())
+                if node.value is not None
+                else None
+            )
         self.generic_visit(node)
+
+
+def _join_static_segments(parts: list[str]) -> str | None:
+    if not parts or any(part.startswith("/") for part in parts[1:]):
+        return None
+    joined = posixpath.normpath("/".join(part for part in parts if part))
+    return joined if joined and joined != "." else None
+
+
+def _is_file_dir_anchor(node: ast.AST, depth: int) -> str | None:
+    """Return '.' for dirname(__file__) / Path(__file__).parent or '../' per parent hop."""
+    if depth > _MAX_PYTHON_PATH_EXPR_DEPTH:
+        return None
+    if isinstance(node, ast.Name) and node.id == "__file__":
+        return "__file__"
+    if isinstance(node, ast.Call):
+        func_name = _name(node.func)
+        if (
+            func_name in {"os.path.dirname", "dirname"}
+            and len(node.args) == 1
+            and not node.keywords
+        ):
+            inner = _is_file_dir_anchor(node.args[0], depth + 1)
+            if inner in {"__file__", "."}:
+                return "."
+            if inner is not None:
+                return posixpath.normpath(posixpath.join(inner, ".."))
+        if func_name in {"os.path.abspath", "abspath", "Path", "pathlib.Path"} and len(node.args) == 1:
+            return _is_file_dir_anchor(node.args[0], depth + 1)
+        if (
+            isinstance(node.func, ast.Attribute)
+            and node.func.attr == "resolve"
+            and not node.args
+            and not node.keywords
+        ):
+            return _is_file_dir_anchor(node.func.value, depth + 1)
+    if isinstance(node, ast.Attribute) and node.attr == "parent":
+        inner = _is_file_dir_anchor(node.value, depth + 1)
+        if inner == "__file__":
+            return "."
+        if inner is not None:
+            return posixpath.normpath(posixpath.join(inner, ".."))
+    return None
+
+
+def _static_python_path(
+    node: ast.AST,
+    depth: int,
+    path_vars: dict[str, str | None] | None = None,
+) -> str | None:
+    if depth > _MAX_PYTHON_PATH_EXPR_DEPTH:
+        return None
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        if node.id != "__file__" and path_vars is not None:
+            return path_vars.get(node.id)
+        return None
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        left = _static_python_path(node.left, depth + 1, path_vars)
+        right = _static_python_path(node.right, depth + 1, path_vars)
+        if left is None or right is None or right.startswith("/"):
+            return None
+        return _join_static_segments([left, right])
+    if isinstance(node, ast.Call):
+        func_name = _name(node.func)
+        if func_name in {"Path", "pathlib.Path", "PurePosixPath", "pathlib.PurePosixPath"}:
+            if not node.args or node.keywords:
+                return None
+            parts: list[str] = []
+            for arg in node.args:
+                part = _static_python_path(arg, depth + 1, path_vars)
+                if part is None:
+                    return None
+                parts.append(part)
+            return _join_static_segments(parts)
+        if func_name in {"os.path.join", "join"} and node.args and not node.keywords:
+            parts = []
+            for index, arg in enumerate(node.args):
+                if index == 0:
+                    anchor = _is_file_dir_anchor(arg, depth + 1)
+                    if anchor in {".", ".."} or (anchor and anchor.startswith("..")):
+                        parts.append(anchor)
+                        continue
+                part = _static_python_path(arg, depth + 1, path_vars)
+                if part is None:
+                    return None
+                parts.append(part)
+            return _join_static_segments(parts)
+    anchor = _is_file_dir_anchor(node, depth + 1)
+    if anchor in {".", ".."} or (anchor and anchor.startswith("..")):
+        return anchor
+    return None

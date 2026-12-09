@@ -550,7 +550,18 @@ class ContextRetriever:
     def _nearby_dependencies(self, paths: set[str], max_items: int) -> list[dict[str, Any]]:
         relationships = self._relationships(paths, max_items)
         return [
-            item for item in relationships if item["type"] in {"imports", "calls", "test-target"}
+            item
+            for item in relationships
+            if item["type"]
+            in {
+                "imports",
+                "calls",
+                "test-target",
+                "config-reference",
+                "config-schema",
+                "config-reader",
+                "fixture-reference",
+            }
         ]
 
     def _snippets(self, selected: list[RankedFile], max_items: int) -> list[dict[str, Any]]:
