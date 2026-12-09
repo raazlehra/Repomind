@@ -1,21 +1,21 @@
-# RepoMind External Beta Testing
+# Lehraz Atlas Free External Beta Testing
 
-RepoMind is a local-first repository intelligence layer for AI coding agents. This guide is for external beta testers running RepoMind on real repositories and reporting practical feedback.
+Lehraz Atlas Free (formerly RepoMind) is a local-first repository intelligence layer for AI coding agents. This guide is for external beta testers running Lehraz Atlas Free on real repositories and reporting practical feedback.
 
 ## Who should test
 
-Developers willing to run RepoMind on a real repository they understand and can safely inspect.
+Developers willing to run Lehraz Atlas Free on a real repository they understand and can safely inspect.
 
 Good beta testers include people who:
 
 - maintain an application, library, internal tool, CLI, service, or monorepo;
 - use AI coding agents and want better repository discovery;
-- can compare RepoMind output with their own knowledge of the project;
+- can compare Lehraz Atlas Free output with their own knowledge of the project;
 - are willing to report confusing retrieval results, stale facts, installation issues, and command output.
 
 ## Safety
 
-RepoMind is beta software. Test it on a repository you own or control.
+Lehraz Atlas Free is beta software. Test it on a repository you own or control.
 
 Before testing:
 
@@ -26,7 +26,7 @@ Before testing:
 - do not paste API keys, credentials, private keys, tokens, or other secrets into public issues;
 - treat `.repomind/` as local repository metadata and do not normally commit it.
 
-RepoMind is designed for static local analysis. It should not execute repository source code during indexing or retrieval, but beta testers should still use normal care with any pre-release developer tool.
+Lehraz Atlas Free is designed for static local analysis. It should not execute repository source code during indexing or retrieval, but beta testers should still use normal care with any pre-release developer tool.
 
 ## Requirements
 
@@ -80,27 +80,27 @@ and follow [Installation and lifecycle](INSTALLATION.md). The b11/b12 records th
 explicitly historical and their hashes must not be substituted for b13.
 The `.json`/`.jsonl` source-anchored fixture-reference evidence requires the optional `[treesitter]`
 extra. This is structural evidence, not runtime coverage. Unsupported wrapper-based data flow
-remains unsupported, coverage remains unknown, and RepoMind never executes recommended npm tests.
+remains unsupported, coverage remains unknown, and Lehraz Atlas Free never executes recommended npm tests.
 The maintainer's public-wheel smoke tests do not substitute for your own repository validation.
 
 ## Test workflow
 
-Run RepoMind against your own project, not the RepoMind checkout:
+Run Lehraz Atlas Free against your own project, not the product checkout (`v2.0.0b13` exposes `repomind`; `2.0.0b14`+ adds `lehraz-atlas` while retaining `repomind`):
 
 ```bash
 cd <your-project>
-repomind init
-repomind doctor
-repomind status
-repomind stats
-repomind map
+lehraz-atlas init       # v2.0.0b13: repomind init
+lehraz-atlas doctor     # v2.0.0b13: repomind doctor
+lehraz-atlas status     # v2.0.0b13: repomind status
+lehraz-atlas stats      # v2.0.0b13: repomind stats
+lehraz-atlas map        # v2.0.0b13: repomind map
 ```
 
 Then try context retrieval with a real task from your project:
 
 ```bash
-repomind context "<real task>"
-repomind context "<real task>" --explain
+lehraz-atlas context "<real task>"
+lehraz-atlas context "<real task>" --explain
 ```
 
 Examples of real tasks:
@@ -177,7 +177,7 @@ repomind memory list --status manual
 
 Please include as much of the following as you can:
 
-- RepoMind version
+- Lehraz Atlas Free / RepoMind version
 - OS and shell
 - Python version
 - Project language and framework
@@ -214,4 +214,4 @@ When reporting problems:
 - prefer minimal synthetic reproductions when possible;
 - share only the command, sanitized output, and high-level project context needed to understand the issue.
 
-Access to the RepoMind repository does not make your own project source public. Keep your project's confidentiality rules in place while testing.
+Access to the Lehraz Atlas Free repository does not make your own project source public. Keep your project's confidentiality rules in place while testing.
