@@ -210,6 +210,85 @@ def test_agents_md_malformed_markers_do_not_append_or_overwrite(
     assert agents.read_text(encoding="utf-8") == malformed_content
 
 
+@pytest.mark.parametrize(
+    "ambiguous_content",
+    [
+        (
+            "# User Header\r\n"
+            f"{AGENTS_BEGIN}\r\nlegacy outer\r\n"
+            f"{ATLAS_AGENTS_BEGIN}\r\natlas inner\r\n{ATLAS_AGENTS_END}\r\n"
+            f"{AGENTS_END}\r\n# User Footer\r\n"
+        ),
+        (
+            "# User Header\r\n"
+            f"{ATLAS_AGENTS_BEGIN}\r\natlas outer\r\n"
+            f"{AGENTS_BEGIN}\r\nlegacy inner\r\n{AGENTS_END}\r\n"
+            f"{ATLAS_AGENTS_END}\r\n# User Footer\r\n"
+        ),
+        (
+            "# User Header\r\n"
+            f"{AGENTS_BEGIN}\r\nlegacy start\r\n"
+            f"{ATLAS_AGENTS_BEGIN}\r\noverlap\r\n"
+            f"{AGENTS_END}\r\nmore atlas\r\n"
+            f"{ATLAS_AGENTS_END}\r\n# User Footer\r\n"
+        ),
+        (
+            "# User Header\r\n"
+            f"{ATLAS_AGENTS_BEGIN}\r\natlas start\r\n"
+            f"{AGENTS_BEGIN}\r\noverlap\r\n"
+            f"{ATLAS_AGENTS_END}\r\nmore legacy\r\n"
+            f"{AGENTS_END}\r\n# User Footer\r\n"
+        ),
+    ],
+    ids=[
+        "atlas-nested-in-legacy",
+        "legacy-nested-in-atlas",
+        "interleaved-legacy-then-atlas",
+        "interleaved-atlas-then-legacy",
+    ],
+)
+@pytest.mark.parametrize("atlas", [False, True])
+def test_agents_md_nested_or_interleaved_markers_preserve_bytes(
+    tmp_path: Path, ambiguous_content: str, atlas: bool
+) -> None:
+    agents = tmp_path / "AGENTS.md"
+    original_bytes = ambiguous_content.encode("utf-8")
+    agents.write_bytes(original_bytes)
+    result = install_codex(tmp_path, atlas=atlas)
+    assert result.agents_action == "preserved existing agents with malformed markers"
+    assert agents.read_bytes() == original_bytes
+
+
+@pytest.mark.parametrize("order", ["legacy_then_atlas", "atlas_then_legacy"])
+def test_agents_md_valid_disjoint_blocks_both_orders(tmp_path: Path, order: str) -> None:
+    agents = tmp_path / "AGENTS.md"
+    legacy_block = f"{AGENTS_BEGIN}\nold legacy\n{AGENTS_END}"
+    atlas_block = f"{ATLAS_AGENTS_BEGIN}\nold atlas\n{ATLAS_AGENTS_END}"
+    if order == "legacy_then_atlas":
+        first_block, second_block = legacy_block, atlas_block
+    else:
+        first_block, second_block = atlas_block, legacy_block
+
+    agents.write_text(
+        f"# Header\n\n{first_block}\n\n# Between Blocks\n\n{second_block}\n\n# Footer\n",
+        encoding="utf-8",
+    )
+
+    first = install_codex(tmp_path, atlas=True)
+    second = install_codex(tmp_path, atlas=True)
+
+    assert first.agents_action == "updated Lehraz Atlas-managed agents"
+    assert second.agents_action == "unchanged"
+
+    updated = agents.read_text(encoding="utf-8")
+    assert "# Header" in updated
+    assert "# Between Blocks" in updated
+    assert "# Footer" in updated
+    assert "Legacy Fallback Only" in updated
+    assert "atlas_status" in updated
+    assert updated.index("# Header") < updated.index("# Between Blocks") < updated.index("# Footer")
+
+
 def test_install_codex_atlas_ambiguous_markers_do_not_overwrite(tmp_path: Path) -> None:
     skill = tmp_path / ".codex" / "skills" / "lehraz-atlas" / "SKILL.md"
     skill.parent.mkdir(parents=True)

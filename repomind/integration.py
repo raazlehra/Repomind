@@ -138,6 +138,20 @@ def _replace_managed_block(text: str, begin_marker: str, end_marker: str, body: 
     return text[: begin + len(begin_marker)] + body + text[end:]
 
 
+def _marker_ranges_disjoint(
+    text: str,
+    first_begin: str,
+    first_end: str,
+    second_begin: str,
+    second_end: str,
+) -> bool:
+    first_start = text.find(first_begin)
+    first_finish = text.find(first_end) + len(first_end)
+    second_start = text.find(second_begin)
+    second_finish = text.find(second_end) + len(second_end)
+    return first_finish <= second_start or second_finish <= first_start
+
+
 def _update_managed_skill(
     skill_path: Path,
     template: str,
@@ -184,6 +198,19 @@ def _update_managed_agents(agents_path: Path, *, atlas: bool) -> str:
     legacy_state = _inspect_markers(existing, AGENTS_BEGIN, AGENTS_END)
 
     if atlas_state == "malformed" or legacy_state == "malformed":
+        return "preserved existing agents with malformed markers"
+
+    if (
+        atlas_state == "valid"
+        and legacy_state == "valid"
+        and not _marker_ranges_disjoint(
+            existing,
+            ATLAS_AGENTS_BEGIN,
+            ATLAS_AGENTS_END,
+            AGENTS_BEGIN,
+            AGENTS_END,
+        )
+    ):
         return "preserved existing agents with malformed markers"
 
     if atlas:
