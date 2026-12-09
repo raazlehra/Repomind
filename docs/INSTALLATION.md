@@ -6,13 +6,13 @@ Published b13 installation examples below remain historical RepoMind artifacts a
 must use their exact filenames and SHA-256. The candidate is not a PyPI package.
 See [Phase 1 compatibility](LEHRAZ_ATLAS_PHASE1.md).
 
-RepoMind is distributed through [GitHub Releases](https://github.com/raazlehra/Repomind/releases).
+Lehraz Atlas Free (formerly RepoMind) is distributed through [GitHub Releases](https://github.com/raazlehra/Repomind/releases).
 That page is authoritative for which beta versions and assets have actually been published.
 Source metadata or candidate documentation alone does not establish publication.
 
 > [!WARNING]
 > Do not run plain `pip install repomind`. The `repomind` name on PyPI currently resolves to
-> a different project. Install a RepoMind wheel downloaded from this repository's GitHub
+> a different project. Install a Lehraz Atlas Free / RepoMind wheel downloaded from this repository's GitHub
 > Releases page, or install from a checkout you trust for development.
 
 ## Install a published release on Windows
@@ -141,18 +141,18 @@ published asset. Use the GitHub Releases page for published assets and their exa
 
 ## Initialize a repository
 
-Run RepoMind from the repository you want to inspect, or pass its path explicitly:
+Run Lehraz Atlas Free from the repository you want to inspect, or pass its path explicitly (`lehraz-atlas` in `2.0.0b14`+; `repomind` in published `v2.0.0b13` and `2.0.0b14`+):
 
 ```powershell
 Set-Location "C:\path\to\My Project"
-repomind init
-repomind status
-repomind doctor
-repomind map
-repomind context "trace the authentication flow"
+lehraz-atlas init       # or: repomind init
+lehraz-atlas status     # or: repomind status
+lehraz-atlas doctor     # or: repomind doctor
+lehraz-atlas map        # or: repomind map
+lehraz-atlas context "trace the authentication flow"
 ```
 
-`init` creates repository-local `.repomind` index data. It does not mean "install RepoMind."
+`init` creates repository-local `.repomind` index data. It does not mean "install Lehraz Atlas Free."
 Treat `.repomind/` as local metadata and do not normally commit it.
 
 ## Historical upgrade from b10 to b11
@@ -234,7 +234,7 @@ record manual facts before forcing a rebuild when they must be preserved.
 ## Next step: agent integration
 
 After installing and initializing the target repository, see [MCP integration](MCP.md) for Codex,
-GitHub Copilot CLI, VS Code Copilot Chat, and optional Claude Code setup.
+Antigravity, GitHub Copilot CLI, VS Code Copilot Chat, and optional Claude Code setup.
 
 ## Current b12-to-b13 upgrade
 

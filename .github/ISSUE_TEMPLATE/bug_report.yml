@@ -12,7 +12,7 @@ body:
     id: repomind_version
     attributes:
       label: Lehraz Atlas Free version
-      placeholder: "Paste the output of: repomind --version"
+      placeholder: "Paste the output of: lehraz-atlas --version (or repomind --version)"
     validations:
       required: true
   - type: dropdown
@@ -51,7 +51,7 @@ body:
       label: Command
       description: Paste the exact command, with private paths redacted if needed.
       render: shell
-      placeholder: "repomind context \"fix login redirect\" --explain"
+      placeholder: "lehraz-atlas context \"fix login redirect\" --explain"
     validations:
       required: true
   - type: textarea
