@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from repomind.cli import atlas_main, main
 from repomind.integration import (
     AGENTS_BEGIN,
@@ -86,55 +88,126 @@ def test_install_codex_atlas_creates_atlas_first_skill_and_agents(tmp_path: Path
     skill_text = (tmp_path / result.skill_path).read_text(encoding="utf-8")
     agents_text = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
     assert ATLAS_SKILL_BEGIN in skill_text
+    assert "primary" in skill_text.lower()
+    assert "legacy fallback" in skill_text.lower()
     assert "atlas_status" in skill_text
     assert "atlas_context" in skill_text
     assert "atlas_test_impact" in skill_text
     assert "lehraz-atlas status" in skill_text
     assert ATLAS_AGENTS_BEGIN in agents_text
+    assert "primary" in agents_text.lower()
+    assert "fallback" in agents_text.lower()
     assert "atlas_status" in agents_text
     assert "lehraz-atlas context" in agents_text
 
 
-def test_install_codex_atlas_preserves_legacy_skill_markers_and_unmanaged_content(
+def test_install_codex_atlas_upgrades_existing_repomind_without_conflicting_instructions(
     tmp_path: Path,
 ) -> None:
     legacy_skill = tmp_path / ".codex" / "skills" / "repomind" / "SKILL.md"
     legacy_skill.parent.mkdir(parents=True)
-    legacy_skill_text = f"{SKILL_BEGIN}\nLegacy skill\n{SKILL_END}\n"
-    legacy_skill.write_text(legacy_skill_text, encoding="utf-8")
+    legacy_prefix = "---\nname: repomind\n---\nUser intro.\n"
+    legacy_suffix = "\nUser legacy note.\n"
+    legacy_skill.write_text(
+        f"{legacy_prefix}{SKILL_BEGIN}\n1. Call `repomind_status`\n{SKILL_END}{legacy_suffix}",
+        encoding="utf-8",
+    )
 
     atlas_skill = tmp_path / ".codex" / "skills" / "lehraz-atlas" / "SKILL.md"
     atlas_skill.parent.mkdir(parents=True)
-    prefix = "---\nname: lehraz-atlas\n---\nUser intro.\n"
-    suffix = "\nUser footer.\n"
+    atlas_prefix = "---\nname: lehraz-atlas\n---\nAtlas user intro.\n"
+    atlas_suffix = "\nAtlas user footer.\n"
     atlas_skill.write_text(
-        prefix + ATLAS_SKILL_BEGIN + "\nOld Atlas body\n" + ATLAS_SKILL_END + suffix,
+        atlas_prefix + ATLAS_SKILL_BEGIN + "\nOld Atlas body\n" + ATLAS_SKILL_END + atlas_suffix,
         encoding="utf-8",
     )
 
     agents = tmp_path / "AGENTS.md"
     old_agents = (
-        f"# Custom Header\n\nKeep me.\n\n{AGENTS_BEGIN}\n## RepoMind\nLegacy section\n{AGENTS_END}\n"
+        f"# Custom Header\n\nKeep me.\n\n{AGENTS_BEGIN}\n## RepoMind\nLegacy section\n{AGENTS_END}\n\n# Trailing\n"
     )
     agents.write_text(old_agents, encoding="utf-8")
 
     first = install_codex(tmp_path, atlas=True)
     second = install_codex(tmp_path, atlas=True)
+    after_legacy = install_codex(tmp_path, atlas=False)
 
     assert first.skill_action == "updated Lehraz Atlas-managed skill"
     assert second.skill_action == "unchanged"
-    assert first.agents_action == "appended"
+    assert first.agents_action == "updated legacy-marked agents to Atlas-first"
     assert second.agents_action == "unchanged"
-    assert legacy_skill.read_text(encoding="utf-8") == legacy_skill_text
+    assert after_legacy.agents_action == "unchanged"
+
+    demoted_legacy = legacy_skill.read_text(encoding="utf-8")
+    assert demoted_legacy.startswith(legacy_prefix + SKILL_BEGIN)
+    assert demoted_legacy.endswith(SKILL_END + legacy_suffix)
+    assert "Legacy Fallback Only" in demoted_legacy
+    assert "1. Call `repomind_status`" not in demoted_legacy
+
     updated_atlas = atlas_skill.read_text(encoding="utf-8")
-    assert updated_atlas.startswith(prefix + ATLAS_SKILL_BEGIN)
-    assert updated_atlas.endswith(ATLAS_SKILL_END + suffix)
+    assert updated_atlas.startswith(atlas_prefix + ATLAS_SKILL_BEGIN)
+    assert updated_atlas.endswith(ATLAS_SKILL_END + atlas_suffix)
     assert "atlas_status" in updated_atlas
+
     agents_text = agents.read_text(encoding="utf-8")
     assert "Keep me." in agents_text
-    assert f"{AGENTS_BEGIN}\n## RepoMind\nLegacy section\n{AGENTS_END}" in agents_text
+    assert "# Trailing" in agents_text
+    assert AGENTS_BEGIN in agents_text and AGENTS_END in agents_text
+    assert ATLAS_AGENTS_BEGIN not in agents_text
+    assert "atlas_status" in agents_text
+    assert "Legacy section" not in agents_text
+
+
+def test_install_codex_atlas_preserves_unmanaged_legacy_skill_and_demotes_dual_agents_blocks(
+    tmp_path: Path,
+) -> None:
+    unmanaged_legacy = tmp_path / ".codex" / "skills" / "repomind" / "SKILL.md"
+    unmanaged_legacy.parent.mkdir(parents=True)
+    unmanaged_legacy.write_text("custom unmanaged repomind skill", encoding="utf-8")
+
+    agents = tmp_path / "AGENTS.md"
+    agents.write_text(
+        f"# Repo\n\n{AGENTS_BEGIN}\n## RepoMind\nCall repomind_status\n{AGENTS_END}\n\n"
+        f"{ATLAS_AGENTS_BEGIN}\nOld atlas\n{ATLAS_AGENTS_END}\n",
+        encoding="utf-8",
+    )
+
+    first = install_codex(tmp_path, atlas=True)
+    second = install_codex(tmp_path, atlas=True)
+
+    assert unmanaged_legacy.read_text(encoding="utf-8") == "custom unmanaged repomind skill"
+    assert first.agents_action == "updated Lehraz Atlas-managed agents"
+    assert second.agents_action == "unchanged"
+    agents_text = agents.read_text(encoding="utf-8")
+    assert "Legacy Fallback Only" in agents_text
+    assert "Call repomind_status" not in agents_text
+    assert "atlas_status" in agents_text
     assert agents_text.count(ATLAS_AGENTS_BEGIN) == 1
-    assert agents_text.count(ATLAS_AGENTS_END) == 1
+    assert agents_text.count(AGENTS_BEGIN) == 1
+
+
+@pytest.mark.parametrize(
+    "malformed_content",
+    [
+        f"# Header\n{AGENTS_BEGIN}\nMissing close\n",
+        f"# Header\nMissing open\n{AGENTS_END}\n",
+        f"# Header\n{AGENTS_BEGIN}\nOne\n{AGENTS_END}\n{AGENTS_BEGIN}\nTwo\n{AGENTS_END}\n",
+        f"# Header\n{AGENTS_END}\nReversed\n{AGENTS_BEGIN}\n",
+        f"# Header\n{ATLAS_AGENTS_BEGIN}\nMissing atlas close\n",
+        f"# Header\nMissing atlas open\n{ATLAS_AGENTS_END}\n",
+        f"# Header\n{ATLAS_AGENTS_BEGIN}\nA\n{ATLAS_AGENTS_END}\n{ATLAS_AGENTS_BEGIN}\nB\n{ATLAS_AGENTS_END}\n",
+        f"# Header\n{ATLAS_AGENTS_END}\nReversed atlas\n{ATLAS_AGENTS_BEGIN}\n",
+    ],
+)
+@pytest.mark.parametrize("atlas", [False, True])
+def test_agents_md_malformed_markers_do_not_append_or_overwrite(
+    tmp_path: Path, malformed_content: str, atlas: bool
+) -> None:
+    agents = tmp_path / "AGENTS.md"
+    agents.write_text(malformed_content, encoding="utf-8")
+    result = install_codex(tmp_path, atlas=atlas)
+    assert result.agents_action == "preserved existing agents with malformed markers"
+    assert agents.read_text(encoding="utf-8") == malformed_content
 
 
 def test_install_codex_atlas_ambiguous_markers_do_not_overwrite(tmp_path: Path) -> None:

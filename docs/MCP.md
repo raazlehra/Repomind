@@ -57,9 +57,9 @@ To install Atlas-first repository instructions without touching existing unmanag
 lehraz-atlas install-codex .
 ```
 
-- Writes `.codex/skills/lehraz-atlas/SKILL.md` delimited by `<!-- LEHRAZ-ATLAS-SKILL-BEGIN -->` and `<!-- LEHRAZ-ATLAS-SKILL-END -->`.
-- Appends an Atlas-first section to `AGENTS.md` delimited by `<!-- LEHRAZ-ATLAS-INSTRUCTIONS-BEGIN -->` and `<!-- LEHRAZ-ATLAS-INSTRUCTIONS-END -->`.
-- Preserves any existing `.codex/skills/repomind/SKILL.md`, `<!-- REPOMIND-INSTRUCTIONS-* -->` blocks, and user-authored text outside managed markers.
+- Writes `.codex/skills/lehraz-atlas/SKILL.md` delimited by `<!-- LEHRAZ-ATLAS-SKILL-BEGIN -->` and `<!-- LEHRAZ-ATLAS-SKILL-END -->` establishing `lehraz-atlas` / `atlas_*` as primary (`repomind` as legacy fallback only).
+- If a managed `.codex/skills/repomind/SKILL.md` exists, demotes its managed section in-place to legacy-fallback-only to avoid conflicting active instructions while preserving unmanaged content.
+- Upgrades an existing valid `<!-- REPOMIND-INSTRUCTIONS-* -->` block in `AGENTS.md` in-place to Atlas-first, or appends `<!-- LEHRAZ-ATLAS-INSTRUCTIONS-BEGIN/END -->` when absent; if existing managed markers are missing an opening/closing tag, duplicated, or reversed, leaves `AGENTS.md` untouched without appending a duplicate block.
 
 Use `repomind install-codex .` when targeting legacy `repomind_*` registrations.
 
