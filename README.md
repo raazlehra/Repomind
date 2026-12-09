@@ -5,45 +5,41 @@ Local-first repository intelligence for developers.
 Index once. Understand everywhere.
 
 Lehraz Atlas Free is the Apache-2.0 open-source product formerly called **RepoMind**,
-under the Lehraz parent brand. This branch contains the **prepared `2.0.0b14` release
-candidate (unpublished pending owner release approval)** integrating Atlas-first CLI/MCP
-interfaces, Stage A bounded local Go package intelligence, and Stage B bounded
-configuration intelligence (JSON, JSONL, YAML, YML, TOML, XML). Inherited `2.0.0b14`
-source metadata is not publication approval: the **latest currently published wheel
-remains RepoMind `v2.0.0b13`**, which retains its original filename, checksum, and output.
-No GitHub repository rename or PyPI publication has occurred.
+under the Lehraz parent brand (`raazlehra/lehraz-atlas`). **`v2.0.0b14`** is the latest
+published public beta (2026-12-09), adding Atlas-first CLI/MCP interfaces, Stage A bounded
+local Go package intelligence, and Stage B bounded configuration intelligence (JSON, JSONL,
+YAML, YML, TOML, XML).
 
 Existing users keep `repomind`, `python -m repomind`, all 12 `repomind_*` MCP tools,
-`.repomind` indexes/configuration and existing JSON schemas. The candidate also adds
-`lehraz-atlas` with Lehraz Atlas help and an opt-in `lehraz-atlas mcp` server
-exposing exactly 12 `atlas_*` tools. `repomind mcp` and `python -m repomind mcp`
-retain the `repomind` server and exactly 12 legacy `repomind_*` tools. Each server
-uses one namespace and shares the same analysis implementation. Existing MCP
-registrations are not automatically edited. b13 does not include the new command.
-No legacy-interface deprecation is scheduled.
-See the [compatibility and candidate plan](docs/LEHRAZ_ATLAS_PHASE1.md).
+`.repomind` indexes/configuration and existing JSON schemas. `2.0.0b14` adds
+`lehraz-atlas` (`lehraz-atlas mcp` exposing exactly 12 `atlas_*` tools) alongside `repomind mcp`
+(`repomind` server and 12 legacy `repomind_*` tools). Each server exposes one namespace and
+shares the same analysis implementation. Existing MCP registrations are not automatically
+edited, and no legacy-interface deprecation is scheduled.
+See the [compatibility plan](docs/LEHRAZ_ATLAS_PHASE1.md).
 Lehraz Atlas Pro is future work, separate from the existing Free functionality.
 
 Lehraz Atlas Free builds a persistent local index of a codebase, keeps it fresh as files change, and returns task-aware context for focused discovery. It is not a code editor, hosted service, embedding store, or replacement for reading source files. It helps developers and connected tools identify relevant files, relationships, facts, and risks before changes are made.
 
 **Public beta downloads:** use only assets attached to this repository's
-[GitHub Releases](https://github.com/raazlehra/Repomind/releases) page. Lehraz Atlas Free releases are
+[GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases) page. Lehraz Atlas Free releases are
 prerelease/hardening betas, not stable v2.0.0. Follow the
 [installation guide](docs/INSTALLATION.md), and do not use plain `pip install repomind`, because
 that PyPI distribution name belongs to another project.
 
-The latest published public beta is [`v2.0.0b13`](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13), published on
-November 15, 2026 as a GitHub prerelease, not stable v2.0.0. Download the
-[b13 wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) and verify SHA-256
-`6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9` before installation.
-The [source distribution](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13.tar.gz) and [SHA256SUMS.txt](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/SHA256SUMS.txt) are also published.
+The latest published public beta is [`v2.0.0b14`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14), published on
+December 9, 2026 as a GitHub prerelease, not stable v2.0.0. Download the
+[b14 wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl) and verify SHA-256
+`78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e` before installation.
+The [source distribution](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14.tar.gz) (SHA-256
+`84e1c064381db56958d83a5858e105a10e3aea322f3979b27503d7ee3f8870f3`) and
+[SHA256SUMS.txt](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/SHA256SUMS.txt) are also published.
 
-See the [b13 release notes](docs/releases/v2.0.0b13.md) and
-[b12-to-b13 upgrade guide](docs/UPGRADE_B13.md).
-[b12](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b12), published on 2026-10-23,
-remains a historical release; its wheel SHA-256 is
-`34c751e3ffb893bcc07403d4bdf2f6d1c5154ac04e4afcac92bbdfadcf43b827`.
-b11 remains the historical upgrade baseline used during b12 qualification.
+Historical releases remain preserved: [`v2.0.0b13`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b13)
+(`6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`, see [b13 release notes](docs/releases/v2.0.0b13.md)
+and [b12-to-b13 upgrade guide](docs/UPGRADE_B13.md)) and
+[`v2.0.0b12`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b12)
+(`34c751e3ffb893bcc07403d4bdf2f6d1c5154ac04e4afcac92bbdfadcf43b827`).
 
 Key capabilities:
 
@@ -86,30 +82,28 @@ Lehraz Atlas Free focuses on reusable, local, deterministic signals:
 
 Python 3.11 or newer is required.
 
-Install the [published b13 wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) in an isolated environment after
+Install the [published b14 wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl) in an isolated environment after
 verifying its checksum. Windows PowerShell:
 
 ~~~powershell
-$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl").Path
-$Expected = "6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9"
-if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "RepoMind wheel checksum mismatch" }
+$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl").Path
+$Expected = "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e"
+if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "Lehraz Atlas wheel checksum mismatch" }
 python -m venv .venv
 & ".\.venv\Scripts\python.exe" -m pip install $WheelPath
+& ".\.venv\Scripts\lehraz-atlas.exe" --version
 & ".\.venv\Scripts\python.exe" -m repomind --version
-& ".\.venv\Scripts\python.exe" -m repomind --help
 ~~~
 
-The expected version is `2.0.0b13`. The [installation guide](docs/INSTALLATION.md)
+The expected version is `Lehraz Atlas Free 2.0.0b14 (formerly RepoMind)`. The [installation guide](docs/INSTALLATION.md)
 contains the corresponding Linux download/checksum commands and the tested-platform limits.
 
 Do **not** use plain `pip install repomind`: that distribution name on PyPI currently resolves
-to a different project. Select an actually published RepoMind beta from the canonical
-[GitHub Releases](https://github.com/raazlehra/Repomind/releases) page, install its exact wheel,
-and verify the SHA-256 published for that asset. The verified
-[`v2.0.0b11`](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b11) release remains a
-historical example; do not reuse its hash for b12 or any other build. The installed distribution
-identity and the `repomind` CLI command name are related but not interchangeable proof that the
-correct project was installed.
+to a different project. Select an actually published beta from the canonical
+[GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases) page, install its exact wheel,
+and verify the SHA-256 published for that asset. The historical
+[`v2.0.0b13`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b13) and
+[`v2.0.0b11`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b11) hashes remain distinct.
 
 For contributors working from a trusted checkout:
 
@@ -128,10 +122,10 @@ checksum-verify the exact GitHub Release wheel as described in
 optional extra after downloading and verifying the published wheel:
 
 ```powershell
-& "C:\Tools\RepoMind\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl[treesitter]"
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl[treesitter]"
 ```
 
-`repomind doctor` reports whether the backend is active.
+`lehraz-atlas doctor` (or `repomind doctor`) reports whether the backend is active.
 
 See [Installation and lifecycle](docs/INSTALLATION.md) for exact Windows and POSIX commands,
 checksum verification, optional-extra syntax, local builds, upgrade behavior, and
@@ -139,7 +133,7 @@ uninstall/reinstall details.
 
 ## Quick Start
 
-> **Published `v2.0.0b13` vs. `2.0.0b14` candidate:** The published `v2.0.0b13` wheel provides `repomind` (`python -m repomind`); the unpublished `2.0.0b14` candidate adds `lehraz-atlas` while keeping `repomind` compatible.
+> **Primary vs. legacy CLI:** `v2.0.0b14` exposes `lehraz-atlas` (`12` `atlas_*` MCP tools) alongside compatible `repomind` / `python -m repomind` (`12` `repomind_*` MCP tools). On historical `v2.0.0b13`, use `repomind`.
 
 ```bash
 cd existing-repository
@@ -271,7 +265,7 @@ runner integration and native test selection remain unsupported; production cove
 and no Go test command is fabricated. Pinned benchmarks and platform qualification limits
 are documented in the [b13 notes](docs/releases/v2.0.0b13.md).
 
-The prepared `2.0.0b14` release candidate (unpublished) adds:
+In published `v2.0.0b14`:
 
 - **Stage A bounded Go intelligence**: package/import extraction, local `go.mod` and
   `go.work` relationships, package-level test selection, and data-only `go test`

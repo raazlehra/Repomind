@@ -48,6 +48,12 @@ dev = [
 repomind = "repomind.cli:main"
 lehraz-atlas = "repomind.cli:atlas_main"
 
+[project.urls]
+Homepage = "https://raazlehra.github.io/repomind-site/"
+Repository = "https://github.com/raazlehra/lehraz-atlas"
+Issues = "https://github.com/raazlehra/lehraz-atlas/issues"
+Security = "https://github.com/raazlehra/lehraz-atlas/security/advisories/new"
+
 [tool.setuptools.packages.find]
 include = ["repomind*"]
 

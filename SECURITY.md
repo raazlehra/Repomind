@@ -79,7 +79,7 @@ not commit it if paths, facts, or structural metadata are sensitive.
 
 `.repomind.toml` changes what is indexed. `generated_directories` and `secret_patterns` replace default tuples, so preserve security entries when overriding. Malformed configuration causes an actionable error rather than falling back silently.
 
-Ignore handling implements common Git-style patterns and negation but is not a replacement for Git's own security model. Verify with `repomind map --json` when handling unusually complex ignore rules.
+Ignore handling implements common Git-style patterns and negation but is not a replacement for Git's own security model. Verify with `lehraz-atlas map --json` (or legacy `repomind map --json`) when handling unusually complex ignore rules.
 
 ## Database safety
 
@@ -88,8 +88,8 @@ SQLite foreign keys and integrity checks are enabled. Schema versions are valida
 The index is a rebuildable cache. If corruption is detected:
 
 ```bash
-repomind doctor
-repomind init --force
+lehraz-atlas doctor   # or: repomind doctor
+lehraz-atlas init --force
 ```
 
 `--force` removes Lehraz Atlas Free's SQLite database files only, not arbitrary repository files. It
@@ -112,7 +112,7 @@ Evidence hashes are computed from indexed file hashes so validation can detect c
 
 ## Reporting vulnerabilities
 
-Use [GitHub private vulnerability reporting](https://github.com/raazlehra/Repomind/security/advisories/new)
+Use [GitHub private vulnerability reporting](https://github.com/raazlehra/lehraz-atlas/security/advisories/new)
 for security issues. This repository has private vulnerability reporting enabled; the report is
 visible to repository maintainers rather than being opened as a public issue.
 

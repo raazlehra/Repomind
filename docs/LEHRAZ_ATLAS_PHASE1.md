@@ -37,7 +37,7 @@ All Free functionality and Apache-2.0 contributor attribution remain available.
 The published b13 wheel still reports RepoMind and has no alias. Its SHA-256 remains
 `6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`.
 Install only exact checksum-verified wheels from the existing
-[GitHub Releases](https://github.com/raazlehra/Repomind/releases).
+[GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases).
 Do not use plain `pip install repomind`: that PyPI name belongs to another project.
 No new PyPI installation method is offered. Optional dependencies must be requested
 from the verified local wheel, following [installation instructions](INSTALLATION.md#optional-dependencies).

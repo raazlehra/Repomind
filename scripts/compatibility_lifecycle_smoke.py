@@ -14,7 +14,7 @@ BASELINE_VERSION = "2.0.0b13"
 BASELINE_SHA256 = "6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9"
 BASELINE_FILENAME = "repomind-2.0.0b13-py3-none-any.whl"
 BASELINE_URL = (
-    "https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/" + BASELINE_FILENAME
+    "https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b13/" + BASELINE_FILENAME
 )
 
 

@@ -18,7 +18,7 @@ The `2.0.0b14` compatibility surface supports two interfaces over the same analy
 
 Each server exposes only its selected namespace. The shared suffixes are `status`, `context`, `symbol`, `callers`, `dependencies`, `impact`, `test_impact`, `snippets`, `refresh`, `map`, `stats`, and `memory`. Arguments, input/output schemas, strict validation, error payloads, and `.repomind` data remain compatible.
 
-> **Version boundary (`v2.0.0b13` vs. `2.0.0b14`):** The published `v2.0.0b13` wheel supports only the legacy `repomind` server and `repomind_*` tool IDs. `lehraz-atlas` and `atlas_*` are available in the `2.0.0b14` candidate compatibility surface.
+> **Version note (`v2.0.0b14` vs. `v2.0.0b13`):** `v2.0.0b14` introduces `lehraz-atlas` and `12` `atlas_*` tool IDs while preserving legacy `repomind` (`12` `repomind_*` tools). The historical `v2.0.0b13` wheel supports only `repomind` / `repomind_*`.
 
 Existing registrations are never automatically edited. To opt into Atlas in a `2.0.0b14`+ environment, select the absolute `lehraz-atlas` executable from that environment and pass `mcp`:
 
