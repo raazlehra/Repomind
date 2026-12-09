@@ -5,13 +5,13 @@ Local-first repository intelligence for developers.
 Index once. Understand everywhere.
 
 Lehraz Atlas Free is the Apache-2.0 open-source product formerly called **RepoMind**,
-under the Lehraz parent brand. This branch is an **unpublished b14 Stage A
-implementation** adding bounded local Go intelligence. Its inherited `2.0.0b14`
-development metadata is not release approval. Stage B configuration intelligence
-remains separate. The latest public
-wheel remains RepoMind b13 and retains
-its original filename, checksum and output. No repository rename or PyPI publication
-has occurred.
+under the Lehraz parent brand. This branch contains the **prepared `2.0.0b14` release
+candidate (unpublished pending owner release approval)** integrating Atlas-first CLI/MCP
+interfaces, Stage A bounded local Go package intelligence, and Stage B bounded
+configuration intelligence (JSON, JSONL, YAML, YML, TOML, XML). Inherited `2.0.0b14`
+source metadata is not publication approval: the **latest currently published wheel
+remains RepoMind `v2.0.0b13`**, which retains its original filename, checksum, and output.
+No GitHub repository rename or PyPI publication has occurred.
 
 Existing users keep `repomind`, `python -m repomind`, all 12 `repomind_*` MCP tools,
 `.repomind` indexes/configuration and existing JSON schemas. The candidate also adds
@@ -271,11 +271,17 @@ runner integration and native test selection remain unsupported; production cove
 and no Go test command is fabricated. Pinned benchmarks and platform qualification limits
 are documented in the [b13 notes](docs/releases/v2.0.0b13.md).
 
-The unpublished b14 Stage A adds Go package/import extraction, local `go.mod` and
-`go.work` relationships, package-level test selection and conservative `go test`
-recommendations. It runs no Go tooling, downloads no modules and keeps runtime
-coverage unknown. Missing/ambiguous manifests, build-constrained changes, cgo and
-other unqualified cases remain explicit. See [Go capabilities and limits](docs/B14_GO_INTELLIGENCE.md).
+The prepared `2.0.0b14` release candidate (unpublished) adds:
+
+- **Stage A bounded Go intelligence**: package/import extraction, local `go.mod` and
+  `go.work` relationships, package-level test selection, and data-only `go test`
+  command recommendations (`commands_executed: false`). It runs no Go tooling, downloads
+  no modules, and keeps runtime coverage unknown; missing/ambiguous manifests, build
+  constraints, cgo, and external imports remain explicit. See [Go capabilities and limits](docs/B14_GO_INTELLIGENCE.md).
+- **Stage B bounded configuration intelligence**: static schema and file-reference links for
+  JSON, JSONL, YAML, YML, TOML, and XML paired with source-anchored Python and JS/TS config
+  readers without network access, unsafe YAML constructors, XML DTD/entity expansion, or
+  guessing from generic string literals. See [Configuration capabilities and limits](docs/B14_CONFIG_INTELLIGENCE.md).
 
 See the [sanitized sample test-impact report](docs/SAMPLE_TEST_IMPACT_REPORT.md) for a
 reproducible synthetic example and guidance on interpreting evidence and limits.
@@ -385,13 +391,13 @@ Conservative fallback extraction:
 
 - Java, Rust, C#, C, and C++
 
-Bounded local Go extraction (b14 Stage A):
+Bounded local Go extraction (`2.0.0b14` candidate):
 
 - Package clauses, imports, declarations, local module/workspace relationships,
   package test evidence and package command planning. This is not a Go type checker,
   build-system evaluator, call graph, runtime-coverage measurement or command executor.
 
-Bounded configuration intelligence (b14 Stage B, see [docs/B14_CONFIG_INTELLIGENCE.md](docs/B14_CONFIG_INTELLIGENCE.md)):
+Bounded configuration intelligence (`2.0.0b14` candidate, see [docs/B14_CONFIG_INTELLIGENCE.md](docs/B14_CONFIG_INTELLIGENCE.md)):
 
 - JSON, JSONL, YAML, YML, TOML, and XML explicit schema/file references, manifest links
   (`tsconfig.json`, `package.json`, `docker-compose*.yml`, `pyproject.toml`, `Cargo.toml`,

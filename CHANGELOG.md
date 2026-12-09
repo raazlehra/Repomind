@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.0.0b14 - Release Candidate (Unpublished public beta)
+
+- **Atlas-first CLI, MCP, and Codex integration**: Added primary `lehraz-atlas` CLI
+  (`repomind.cli:atlas_main`) and `lehraz-atlas mcp` stdio server (`lehraz-atlas`, exposing
+  12 `atlas_*` tools), Atlas-first `install-codex` skill/marker upgrades with byte-for-byte
+  preservation on malformed or overlapping markers, and retained compatibility for `repomind`,
+  `python -m repomind`, `12` `repomind_*` MCP tools, `.repomind` SQLite schema 2, and
+  `repomind.test-impact.v1`.
+- **Stage A — Bounded local Go intelligence**: Added static package clause, import,
+  header, `go.mod`, and `go.work` extraction, multi-file local package graphs, same-package
+  and external `_test` relationships, transitive budget-bounded Go test selection, and
+  data-only `go test <package>` recommendations without executing Go tools; added Windows
+  junction hardening and incremental b13 Go upgrades (`docs/B14_GO_INTELLIGENCE.md`).
+- **Stage B — Bounded configuration intelligence**: Added static stdlib/safe-subset extraction
+  for JSON, JSONL, YAML, YML, TOML, and XML (`config-schema`, `config-reference`), source-anchored
+  Python AST and JS/TS Tree-sitter `config-reader` extraction (preserving `.json`/`.jsonl`
+  `fixture-reference`), incremental config upgrades from b13, fail-closed rejection of YAML
+  tags/anchors/aliases/merge keys and XML DTD/entity declarations, and zero secret leakage
+  (`docs/B14_CONFIG_INTELLIGENCE.md`).
+
 ## 2.0.0b13 - 2026-11-15 (Public beta)
 
 - Recover runnable TypeScript suites consuming shared harnesses with fair graph budgets.
