@@ -1,22 +1,26 @@
 # Release Process
 
-The prepared Lehraz Atlas Free `2.0.0b14` candidate is documented across
-[the compatibility plan](LEHRAZ_ATLAS_PHASE1.md), [Go intelligence](B14_GO_INTELLIGENCE.md),
-and [configuration intelligence](B14_CONFIG_INTELLIGENCE.md). The historical release
-records below retain their original RepoMind names and hashes. Do not rebuild or
-replace those published assets.
+Lehraz Atlas Free **`v2.0.0b14`** is published on [GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases) under the renamed `raazlehra/lehraz-atlas` repository (documented across [the compatibility plan](LEHRAZ_ATLAS_PHASE1.md), [Go intelligence](B14_GO_INTELLIGENCE.md), and [configuration intelligence](B14_CONFIG_INTELLIGENCE.md)). Historical release records below retain their original RepoMind names and hashes; do not rebuild or replace published assets.
 
-## Current published public beta: v2.0.0b13 (2026-11-15)
+## Current published public beta: v2.0.0b14 (2026-12-09)
 
-[RepoMind v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13) was published on November 15, 2026 as a GitHub
+[Lehraz Atlas Free v2.0.0b14 — Public Beta](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14) was published on December 9, 2026 as a GitHub prerelease. Its annotated tag points to merged main commit `256209b779a8c387d6a8a665271f66f3418439d4`. [Post-merge CI](https://github.com/raazlehra/lehraz-atlas/actions/runs/48363483247) passed all five required jobs. Published assets:
+
+- [Wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl) - SHA-256 `78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e`
+- [Source distribution](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14.tar.gz) - SHA-256 `84e1c064381db56958d83a5858e105a10e3aea322f3979b27503d7ee3f8870f3`
+- [SHA256SUMS.txt](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/SHA256SUMS.txt)
+
+## Historical published b13 (2026-11-15)
+
+[RepoMind v2.0.0b13](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b13) was published on November 15, 2026 as a GitHub
 prerelease. Its annotated tag points to merged main commit
 `fcd9c08ee6f94df2c067abf7b8d4bba723804a1b`.
-[Post-merge CI](https://github.com/raazlehra/Repomind/actions/runs/43707122224) passed
+[Post-merge CI](https://github.com/raazlehra/lehraz-atlas/actions/runs/43707122224) passed
 all five required jobs. Published assets:
 
-- [Wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) - SHA-256 `6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`
-- [Source distribution](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13.tar.gz) - SHA-256 `eae981560f5777dcac85da01d509f38c11d7937db63b0326122f42aa045a6d85`
-- [SHA256SUMS.txt](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/SHA256SUMS.txt)
+- [Wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) - SHA-256 `6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`
+- [Source distribution](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b13/repomind-2.0.0b13.tar.gz) - SHA-256 `eae981560f5777dcac85da01d509f38c11d7937db63b0326122f42aa045a6d85`
+- [SHA256SUMS.txt](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b13/SHA256SUMS.txt)
 
 Actual public downloads matched these hashes; the downloaded wheel installed and reported
 `2.0.0b13`. All b12 assets remained unchanged. See the [b13 notes](releases/v2.0.0b13.md)
@@ -25,9 +29,9 @@ for the exact tested runtimes and limits, and the [installation guide](INSTALLAT
 
 ## Historical published b12 (2026-10-23)
 
-RepoMind [`v2.0.0b12`](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b12) is a
+RepoMind [`v2.0.0b12`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b12) is a
 public GitHub **prerelease**, not stable v2.0.0. The tag and final source commit are
-`2227f963ac3b2555e02e92ae3f733ed8f19c8f89`. Exact-commit [CI run `39924500982`](https://github.com/raazlehra/Repomind/actions/runs/39924500982)
+`2227f963ac3b2555e02e92ae3f733ed8f19c8f89`. Exact-commit [CI run `39924500982`](https://github.com/raazlehra/lehraz-atlas/actions/runs/39924500982)
 passed all five required checks. The published assets are:
 
 - `repomind-2.0.0b12-py3-none-any.whl` (122,274 bytes) — SHA-256 `34c751e3ffb893bcc07403d4bdf2f6d1c5154ac04e4afcac92bbdfadcf43b827`
@@ -42,9 +46,9 @@ establish independent customer validation, macOS validation, or Python 3.14 vali
 ## Historical preparation and b11 baseline
 
 At the start of b12 preparation, the published public prerelease was
-[`v2.0.0b11`](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b11), published on
+[`v2.0.0b11`](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b11), published on
 2026-10-10 as a public hardening beta. It is not stable v2.0.0. This is a historical release
-record; the [GitHub Releases](https://github.com/raazlehra/Repomind/releases) page is authoritative
+record; the [GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases) page is authoritative
 for current publication state and public assets:
 
 - `repomind-2.0.0b11-py3-none-any.whl` — SHA-256
@@ -166,9 +170,9 @@ These are historical candidate artifacts, not published release assets and not c
 later build. Required CI passed all five jobs on both verified commits:
 
 - final candidate commit `ce8b16001ff9e8967bd1206ee442490c7cbde695` —
-  [GitHub Actions run `39850116897`](https://github.com/raazlehra/Repomind/actions/runs/39850116897);
+  [GitHub Actions run `39850116897`](https://github.com/raazlehra/lehraz-atlas/actions/runs/39850116897);
 - post-merge main commit `696e3cb5d01411950474cad410494f9420800a11` —
-  [GitHub Actions run `39851299675`](https://github.com/raazlehra/Repomind/actions/runs/39851299675).
+  [GitHub Actions run `39851299675`](https://github.com/raazlehra/lehraz-atlas/actions/runs/39851299675).
 
 Tag creation, GitHub Release creation, asset upload, and website update were separate
 owner-controlled actions during candidate preparation. The b12 prerelease has now been

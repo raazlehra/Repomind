@@ -1,7 +1,7 @@
-python -m pip install "C:\Downloads\repomind-<published-version>-py3-none-any.whl"
-repomind --version
-Set-Location "C:\path\to\Repomind"
-repomind init
-repomind status
-repomind context "tighten test-impact evidence limits" --explain
-repomind test-impact -C . --format markdown repomind/test_impact.py repomind/cli.py
+python -m pip install "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl"
+lehraz-atlas --version
+Set-Location "C:\path\to\lehraz-atlas"
+lehraz-atlas init
+lehraz-atlas status
+lehraz-atlas context "tighten test-impact evidence limits" --explain
+lehraz-atlas test-impact -C . --format markdown repomind/test_impact.py repomind/cli.py

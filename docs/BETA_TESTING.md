@@ -38,34 +38,34 @@ Lehraz Atlas Free is designed for static local analysis. It should not execute r
 
 ## Installation
 
-The latest published beta is [v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13), published on November 15, 2026.
-Download its [exact wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) and verify SHA-256
-`6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9` before installation.
-The published [checksum file](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/SHA256SUMS.txt) also records the source-distribution hash.
+The latest published beta is [v2.0.0b14](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14), published on December 9, 2026.
+Download its [exact wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl) and verify SHA-256
+`78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e` before installation.
+The published [checksum file](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/SHA256SUMS.txt) also records the source-distribution hash (`84e1c064381db56958d83a5858e105a10e3aea322f3979b27503d7ee3f8870f3`).
 
 Do not use plain `pip install repomind`. The package with that name on PyPI is a different
 project.
 
-Verify the downloaded b13 wheel and use an explicit isolated interpreter on Windows PowerShell:
+Verify the downloaded b14 wheel and use an explicit isolated interpreter on Windows PowerShell:
 
 ~~~powershell
-$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl").Path
-$Expected = "6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9"
-if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "RepoMind wheel checksum mismatch" }
+$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl").Path
+$Expected = "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e"
+if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "Lehraz Atlas wheel checksum mismatch" }
 python -m venv .venv
 & ".\.venv\Scripts\python.exe" -m pip install $WheelPath
+& ".\.venv\Scripts\lehraz-atlas.exe" --version
+& ".\.venv\Scripts\lehraz-atlas.exe" --help
 & ".\.venv\Scripts\python.exe" -m repomind --version
-& ".\.venv\Scripts\python.exe" -m repomind --help
-& ".\.venv\Scripts\repomind.exe" --help
 ~~~
 
-For Linux, follow the matching checksum-gated b13 commands in
+For Linux, follow the matching checksum-gated b14 commands in
 [Installation and lifecycle](INSTALLATION.md).
 
-The reported version must match the release asset you selected. The published b13 wheel reports:
+The reported version must match the release asset you selected. The published b14 wheel reports:
 
 ```text
-RepoMind 2.0.0b13
+Lehraz Atlas Free 2.0.0b14 (formerly RepoMind)
 ```
 
 Contributors who intentionally need an editable source install should follow
@@ -73,11 +73,11 @@ Contributors who intentionally need an editable source install should follow
 See [Installation and lifecycle](INSTALLATION.md) for optional extras, local-build validation,
 upgrade scope, and uninstall/reinstall behavior.
 
-### b13 release verification and analysis boundaries
+### Release verification and analysis boundaries
 
-The current published beta is [v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13). Verify its exact wheel hash above
-and follow [Installation and lifecycle](INSTALLATION.md). The b11/b12 records there are
-explicitly historical and their hashes must not be substituted for b13.
+The current published beta is [v2.0.0b14](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14) (with historical [v2.0.0b13](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b13) also preserved). Verify the exact wheel hash above
+and follow [Installation and lifecycle](INSTALLATION.md). The b11/b12/b13 records there are
+historical and their hashes must not be substituted for b14.
 The `.json`/`.jsonl` source-anchored fixture-reference evidence requires the optional `[treesitter]`
 extra. This is structural evidence, not runtime coverage. Unsupported wrapper-based data flow
 remains unsupported, coverage remains unknown, and Lehraz Atlas Free never executes recommended npm tests.

@@ -1,12 +1,11 @@
 # Installation and Lifecycle
 
 Lehraz Atlas Free is formerly RepoMind. The distribution, import module and existing
-commands remain `repomind`; the prepared `2.0.0b14` release candidate (unpublished) adds `lehraz-atlas`.
-Published b13 installation examples below remain historical RepoMind artifacts and
-must use their exact filenames and SHA-256. The candidate is not a PyPI package.
-See [Phase 1 compatibility](LEHRAZ_ATLAS_PHASE1.md).
+commands remain `repomind`; `v2.0.0b14`+ adds `lehraz-atlas` while retaining compatibility.
+Published b13/b14 installation examples below must use their exact filenames and SHA-256.
+The distribution is not a PyPI package; see [Phase 1 compatibility](LEHRAZ_ATLAS_PHASE1.md).
 
-Lehraz Atlas Free (formerly RepoMind) is distributed through [GitHub Releases](https://github.com/raazlehra/Repomind/releases).
+Lehraz Atlas Free (formerly RepoMind) is distributed through [GitHub Releases](https://github.com/raazlehra/lehraz-atlas/releases).
 That page is authoritative for which beta versions and assets have actually been published.
 Source metadata or candidate documentation alone does not establish publication.
 
@@ -21,50 +20,51 @@ The GitHub Release wheel is authoritative. Select an asset that is actually atta
 do not construct or guess a download URL. Copy the exact SHA-256 published for that asset, and do
 not reuse a checksum from another version or build.
 
-The latest published beta is [v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13), published on November 15, 2026.
-Its exact [wheel URL](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) is:
+The latest published beta is [v2.0.0b14](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14), published on December 9, 2026.
+Its exact [wheel URL](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl) is:
 
 ~~~text
-https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl
+https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl
 ~~~
 
-The wheel SHA-256 is `6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`.
-The [source distribution](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13.tar.gz) has SHA-256
-`eae981560f5777dcac85da01d509f38c11d7937db63b0326122f42aa045a6d85`. Both values are recorded in the published
-[SHA256SUMS.txt](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/SHA256SUMS.txt); do not reuse them for a different build.
+The wheel SHA-256 is `78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e`.
+The [source distribution](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14.tar.gz) has SHA-256
+`84e1c064381db56958d83a5858e105a10e3aea322f3979b27503d7ee3f8870f3`. Both values are recorded in the published
+[SHA256SUMS.txt](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/SHA256SUMS.txt); do not reuse them for a different build.
 
 Download the wheel above, then verify it before installing. Windows PowerShell:
 
 ~~~powershell
-$Wheel = (Resolve-Path "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl").Path
-$Expected = "6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9"
+$Wheel = (Resolve-Path "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl").Path
+$Expected = "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e"
 $Actual = (Get-FileHash -LiteralPath $Wheel -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($Actual -ne $Expected) { throw "RepoMind wheel checksum mismatch" }
+if ($Actual -ne $Expected) { throw "Lehraz Atlas wheel checksum mismatch" }
 
-python -m venv "C:\Tools\RepoMind"
-& "C:\Tools\RepoMind\Scripts\python.exe" -m pip install $Wheel
-& "C:\Tools\RepoMind\Scripts\python.exe" -m pip check
-& "C:\Tools\RepoMind\Scripts\python.exe" -m repomind --version
+python -m venv "C:\Tools\LehrazAtlas"
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m pip install $Wheel
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m pip check
+& "C:\Tools\LehrazAtlas\Scripts\lehraz-atlas.exe" --version
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m repomind --version
 ~~~
 
 Use a maintained, security-patched Python 3.11+ interpreter for environment creation. The explicit environment
 interpreter avoids activation-policy changes and an unrelated command elsewhere on PATH.
-The expected version is `2.0.0b13`; the name alone does not prove the wheel's origin.
+`v2.0.0b14` reports `Lehraz Atlas Free 2.0.0b14 (formerly RepoMind)`.
 
-## Install b13 on Linux
+## Install b14 on Linux
 
 The following chain stops before installation if download or checksum verification fails:
 
 ~~~sh
-curl -fL -o repomind-2.0.0b13-py3-none-any.whl \
-  https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl &&
+curl -fL -o repomind-2.0.0b14-py3-none-any.whl \
+  https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl &&
 printf '%s  %s\n' \
-  '6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9' \
-  'repomind-2.0.0b13-py3-none-any.whl' | sha256sum --check - &&
-python3 -m venv "$HOME/.local/share/repomind-venv" &&
-"$HOME/.local/share/repomind-venv/bin/python" -m pip install ./repomind-2.0.0b13-py3-none-any.whl &&
-"$HOME/.local/share/repomind-venv/bin/python" -m pip check &&
-"$HOME/.local/share/repomind-venv/bin/python" -m repomind --version
+  '78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e' \
+  'repomind-2.0.0b14-py3-none-any.whl' | sha256sum --check - &&
+python3 -m venv "$HOME/.local/share/lehraz-atlas-venv" &&
+"$HOME/.local/share/lehraz-atlas-venv/bin/python" -m pip install ./repomind-2.0.0b14-py3-none-any.whl &&
+"$HOME/.local/share/lehraz-atlas-venv/bin/python" -m pip check &&
+"$HOME/.local/share/lehraz-atlas-venv/bin/lehraz-atlas" --version
 ~~~
 
 On macOS, `shasum -a 256 <wheel>` can compare the published hash, but macOS has not
@@ -73,7 +73,7 @@ been release-validated. This checksum note does not add a macOS support claim.
 ## Qualification and historical releases
 
 RepoMind requires Python>=3.11; classifiers advertise 3.11-3.13 rather than every future runtime.
-The [b13 post-merge CI](https://github.com/raazlehra/Repomind/actions/runs/43707122224)
+The [b13 post-merge CI](https://github.com/raazlehra/lehraz-atlas/actions/runs/43707122224)
 passed Linux tests on patched Python 3.11.18, 3.12.16 and 3.13.18 (399 passed and four
 Windows-only junction skips per version), quality checks, and Linux/Windows installed-wheel
 smokes. Windows CI used Python 3.12.10 for functional package smokes. Separate local Windows
@@ -85,7 +85,7 @@ macOS and Python 3.14 are not broadly release-qualified. Earlier WSL Python 3.14
 results do not expand the advertised Python matrix. See the [b13 notes](releases/v2.0.0b13.md)
 and [upgrade guide](UPGRADE_B13.md) for scope and limitations.
 
-[b12](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b12) remains available as a
+[b12](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b12) remains available as a
 historical release. Its unchanged wheel SHA-256 is
 `34c751e3ffb893bcc07403d4bdf2f6d1c5154ac04e4afcac92bbdfadcf43b827`.
 Its recorded Windows/Python 3.12.14 base and Tree-sitter checks are historical b12 evidence,
@@ -98,8 +98,8 @@ in the wheel metadata and can be requested from the local wheel without consulti
 RepoMind project itself:
 
 ```powershell
-& "C:\Tools\RepoMind\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl[watch]"
-& "C:\Tools\RepoMind\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl[treesitter]"
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl[watch]"
+& "C:\Tools\LehrazAtlas\Scripts\python.exe" -m pip install "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl[treesitter]"
 ```
 
 - Without `watchdog`, event-driven `repomind watch` is unavailable. Normal indexing, explicit
@@ -121,8 +121,8 @@ Editable installation is for contributors working from a trusted source checkout
 release installation path:
 
 ```powershell
-git clone https://github.com/raazlehra/Repomind.git
-cd Repomind
+git clone https://github.com/raazlehra/lehraz-atlas.git
+cd lehraz-atlas
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
@@ -236,8 +236,8 @@ record manual facts before forcing a rebuild when they must be preserved.
 After installing and initializing the target repository, see [MCP integration](MCP.md) for Codex,
 Antigravity, GitHub Copilot CLI, VS Code Copilot Chat, and optional Claude Code setup.
 
-## Current b12-to-b13 upgrade
+## Historical b12-to-b13 upgrade
 
-b13 is published. Follow the [upgrade guide](UPGRADE_B13.md) using the exact
-[public b13 wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) and its published checksum.
-Historical b11/b12 lifecycle evidence above remains scoped to those original runs.
+Historical b13 remains available on GitHub Releases. Follow the [b13 upgrade guide](UPGRADE_B13.md) using the exact
+[public b13 wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl) (`sha256: 6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9`).
+To upgrade an existing `b13` install to `b14`, install `repomind-2.0.0b14-py3-none-any.whl` with `--upgrade` and run `lehraz-atlas status`.

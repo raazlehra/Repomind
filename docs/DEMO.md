@@ -10,32 +10,32 @@ wheel first by following [INSTALLATION.md](INSTALLATION.md); do not use plain
 
 ## Setup
 
-Use an already activated isolated environment. For the published `v2.0.0b13` wheel, download the
-[published b13 wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl),
+Use an already activated isolated environment. For the published `v2.0.0b14` wheel, download the
+[published b14 wheel](https://github.com/raazlehra/lehraz-atlas/releases/download/v2.0.0b14/repomind-2.0.0b14-py3-none-any.whl),
 then verify it before installation:
 
 ~~~powershell
-$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b13-py3-none-any.whl").Path
-$Expected = "6152d1fa9761dd55662defe68a77d02cd50e7dd22bc4c013f62a1b7080601bd9"
-if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "RepoMind wheel checksum mismatch" }
+$WheelPath = (Resolve-Path "C:\Downloads\repomind-2.0.0b14-py3-none-any.whl").Path
+$Expected = "78543f62ca09604fa09e6ca833f94c40e4cbba5241ee0f2f612fbd7e775ea83e"
+if ((Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "Lehraz Atlas wheel checksum mismatch" }
 python -m pip install $WheelPath
-repomind --version
+lehraz-atlas --version
 ~~~
 
 Then open Windows PowerShell at the safe repository root:
 
 ```powershell
-Set-Location "C:\path\to\Repomind"
+Set-Location "C:\path\to\lehraz-atlas"
 ```
 
-The current demo wheel is [v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13),
-published on November 15, 2026, and must report `RepoMind 2.0.0b13`.
-Historical b11 and b12 wheels report `RepoMind 2.0.0b11` and `RepoMind 2.0.0b12`
-respectively; those examples are not the current demo installation.
+The current demo wheel is [v2.0.0b14](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14),
+published on December 9, 2026, and must report `Lehraz Atlas Free 2.0.0b14 (formerly RepoMind)`.
+Historical `b13`, `b12`, and `b11` wheels report `RepoMind 2.0.0b13`, `2.0.0b12`, and `2.0.0b11`
+respectively.
 
 ## Demo flow
 
-The commands below use `lehraz-atlas` (`2.0.0b14`+); on published `v2.0.0b13`, replace `lehraz-atlas` with `repomind`.
+The commands below use `lehraz-atlas` (`2.0.0b14`+); legacy `repomind` (and historical `v2.0.0b13`) remains compatible.
 
 ### 1. Build the local index
 

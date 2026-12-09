@@ -34,7 +34,7 @@ def test_doctor_missing_optional_backends_uses_verified_artifact_guidance(
         hint = checks[name]["action"]
         assert f"[{extra}]" in hint
         assert "checksum-verified" in hint and "GitHub Release wheel" in hint
-        assert "github.com/raazlehra/Repomind/" in hint
+        assert "github.com/raazlehra/lehraz-atlas/" in hint
         assert "pip install" not in hint
 
 

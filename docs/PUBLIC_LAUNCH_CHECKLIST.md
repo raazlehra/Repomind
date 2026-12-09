@@ -1,7 +1,6 @@
-# RepoMind Public Launch Readiness Checklist
+# Lehraz Atlas Free (formerly RepoMind) Public Launch Readiness Checklist
 
-The current published beta is [v2.0.0b13](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b13) (November 15, 2026).
-See the [current release record](RELEASE.md), [b13 notes](releases/v2.0.0b13.md)
+The current published beta is [v2.0.0b14](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b14) (December 9, 2026) under the renamed `raazlehra/lehraz-atlas` repository; historical [v2.0.0b13](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b13) (November 15, 2026) remains preserved. See the [current release record](RELEASE.md), [b13 notes](releases/v2.0.0b13.md)
 and [installation guide](INSTALLATION.md) for current assets and qualification.
 
 This document preserves dated b11/b12 readiness records below. Their candidate-status wording,
@@ -36,11 +35,11 @@ macOS support, complete runtime coverage or the remaining broader launch work.
   Plumbline checks without executing npm scripts; this is maintainer-run evidence, not
   independent customer validation or runtime coverage.
 - [x] Exact candidate CI - PASS for final candidate commit
-  `ce8b16001ff9e8967bd1206ee442490c7cbde695`: [GitHub Actions run `39850116897`](https://github.com/raazlehra/Repomind/actions/runs/39850116897)
+  `ce8b16001ff9e8967bd1206ee442490c7cbde695`: [GitHub Actions run `39850116897`](https://github.com/raazlehra/lehraz-atlas/actions/runs/39850116897)
   passed `tests (3.11)`, `tests (3.12)`, `tests (3.13)`, `quality`, and
   `windows-wheel-smoke`.
 - [x] Post-merge CI - PASS for main commit
-  `696e3cb5d01411950474cad410494f9420800a11`: [GitHub Actions run `39851299675`](https://github.com/raazlehra/Repomind/actions/runs/39851299675)
+  `696e3cb5d01411950474cad410494f9420800a11`: [GitHub Actions run `39851299675`](https://github.com/raazlehra/lehraz-atlas/actions/runs/39851299675)
   passed the same five required jobs.
 - [ ] Publication checkpoint - at merged commit
   `696e3cb5d01411950474cad410494f9420800a11`, no b12 tag, GitHub Release, asset upload,
@@ -150,7 +149,7 @@ The numbered sections below retain the b11-era evidence and pending work as reco
 
 - [x] Version - source and runtime metadata declare `2.0.0b11`.
 - [x] Tag - `v2.0.0b11` exists at release commit `b6dd660`.
-- [x] GitHub prerelease - [v2.0.0b11](https://github.com/raazlehra/Repomind/releases/tag/v2.0.0b11) is published as a prerelease.
+- [x] GitHub prerelease - [v2.0.0b11](https://github.com/raazlehra/lehraz-atlas/releases/tag/v2.0.0b11) is published as a prerelease.
 - [x] Package build - the published wheel and sdist passed artifact inspection and have recorded SHA-256 hashes.
 - [x] Installation verification - the final published b11 wheel was independently downloaded, checksum-verified, installed, and smoke-tested.
 - [x] Linux installed-wheel verification - the b11 `quality` job passed its installed-wheel CLI/MCP smoke.
