@@ -1,16 +1,16 @@
-# RepoMind Public CLI Demo
+# Lehraz Atlas Free Public CLI Demo
 
 This short demo shows local indexing, bounded task retrieval, and change-aware test-impact
 analysis without using proprietary source or modifying the demo repository.
 
-Use a clean, disposable clone of RepoMind or another public repository that is safe to show.
+Use a clean, disposable clone of Lehraz Atlas Free (formerly RepoMind) or another public repository that is safe to show.
 The commands below were checked against the current CLI. Install a published GitHub Release
 wheel first by following [INSTALLATION.md](INSTALLATION.md); do not use plain
 `pip install repomind`, which currently resolves an unrelated PyPI project.
 
 ## Setup
 
-Use an already activated isolated RepoMind environment. Download the
+Use an already activated isolated environment. For the published `v2.0.0b13` wheel, download the
 [published b13 wheel](https://github.com/raazlehra/Repomind/releases/download/v2.0.0b13/repomind-2.0.0b13-py3-none-any.whl),
 then verify it before installation:
 
@@ -35,11 +35,13 @@ respectively; those examples are not the current demo installation.
 
 ## Demo flow
 
+The commands below use `lehraz-atlas` (`2.0.0b14`+); on published `v2.0.0b13`, replace `lehraz-atlas` with `repomind`.
+
 ### 1. Build the local index
 
 ```powershell
-repomind init
-repomind status
+lehraz-atlas init
+lehraz-atlas status
 ```
 
 Explain that the index is stored locally under `.repomind/`. Read the actual status output;
@@ -48,7 +50,7 @@ do not quote prepared file or symbol counts.
 ### 2. Retrieve bounded task context
 
 ```powershell
-repomind context "tighten test-impact evidence limits" --explain
+lehraz-atlas context "tighten test-impact evidence limits" --explain
 ```
 
 Point out the selected files, symbols, relationships, tests, and ranking explanations. These
@@ -57,7 +59,7 @@ are discovery evidence, not a guarantee that every relevant runtime path was fou
 ### 3. Analyze a hypothetical change set
 
 ```powershell
-repomind test-impact -C . --format markdown repomind/test_impact.py repomind/cli.py
+lehraz-atlas test-impact -C . --format markdown repomind/test_impact.py repomind/cli.py
 ```
 
 The two repository-relative paths are explicit analysis inputs; no source edit is required.
@@ -65,7 +67,7 @@ Show the changed files, affected areas, existing tests, uncovered areas, and rec
 in the Markdown output. Rerun with `--format json` when the audience needs the explicit
 completeness, lower-bound, and truncation fields shown in the sanitized sample report.
 
-Explain that RepoMind does not run the recommended commands. A developer or trusted agent must
+Explain that Lehraz Atlas Free does not run the recommended commands. A developer or trusted agent must
 review the evidence, verify each command and working directory, and decide what to execute.
 Confidence labels summarize static evidence; they are not probabilities or correctness claims.
 

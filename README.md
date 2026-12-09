@@ -139,36 +139,38 @@ uninstall/reinstall details.
 
 ## Quick Start
 
+> **Published `v2.0.0b13` vs. `2.0.0b14` candidate:** The published `v2.0.0b13` wheel provides `repomind` (`python -m repomind`); the unpublished `2.0.0b14` candidate adds `lehraz-atlas` while keeping `repomind` compatible.
+
 ```bash
 cd existing-repository
-repomind init
-repomind status
-repomind context "fix authentication refresh token bug"
-repomind context "fix authentication refresh token bug" --explain --format markdown
-repomind memory list
-repomind map --depth 3 --symbols
+lehraz-atlas init
+lehraz-atlas status
+lehraz-atlas context "fix authentication refresh token bug"
+lehraz-atlas context "fix authentication refresh token bug" --explain --format markdown
+lehraz-atlas memory list
+lehraz-atlas map --depth 3 --symbols
 ```
 
 Useful follow-up queries:
 
 ```bash
-repomind stats
-repomind symbol AuthService.login --format json
-repomind callers AuthService.login
-repomind dependencies backend/auth.py
-repomind impact AuthService.login
-repomind snippets AuthService.login
+lehraz-atlas stats
+lehraz-atlas symbol AuthService.login --format json
+lehraz-atlas callers AuthService.login
+lehraz-atlas dependencies backend/auth.py
+lehraz-atlas impact AuthService.login
+lehraz-atlas snippets AuthService.login
 ```
 
 Manual memory can be added when a human knows an important repository convention:
 
 ```bash
-repomind memory add --category architecture --source backend/services/payments.py "All payment state transitions go through PaymentService."
-repomind memory validate
-repomind memory stale
+lehraz-atlas memory add --category architecture --source backend/services/payments.py "All payment state transitions go through PaymentService."
+lehraz-atlas memory validate
+lehraz-atlas memory stale
 ```
 
-All commands above exist in the current CLI. Most read commands accept `--format text`, `--format markdown`, or `--format json`. Use `-C PATH` or `--repository PATH` from outside a repository.
+All commands above also work with the legacy `repomind` and `python -m repomind` entry points. Most read commands accept `--format text`, `--format markdown`, or `--format json`. Use `-C PATH` or `--repository PATH` from outside a repository.
 
 ## How It Works
 
@@ -192,27 +194,28 @@ The scanner honors `.gitignore`, `.repomindignore`, and optional `.repomind.toml
 
 The index stores metadata and relationships, not whole source files or whole ASTs. Level 3 context and `snippets` read bounded source directly from the working tree when requested.
 
-Common CLI commands:
+Common CLI commands (`lehraz-atlas` in the candidate, or `repomind` in both `b13` and the candidate):
 
 | Command | Purpose |
 |---|---|
-| `repomind init [path]` | Create and populate an index |
-| `repomind refresh` | Hash and reparse created or modified files; remove deleted files |
-| `repomind status` | Show index, working-tree, freshness, and memory counts |
-| `repomind stats` | Show repository intelligence metrics |
-| `repomind context "task"` | Retrieve task-specific context |
-| `repomind memory add/list/show/remove/validate/stale` | Manage local repository memory |
-| `repomind map` | Print a compact repository map |
-| `repomind symbol SYMBOL` | Show symbol signatures and locations |
-| `repomind callers SYMBOL` | Show statically detected callers |
-| `repomind dependencies TARGET` | Show outgoing file or symbol dependencies |
-| `repomind impact TARGET` | Estimate direct, indirect, test, route, and UI impact |
-| `repomind test-impact [FILES...]` | Build a bounded, evidence-backed test plan for changes |
-| `repomind snippets SYMBOL` | Read bounded working-tree snippets |
-| `repomind audit [path]` | Generate a deterministic repository audit |
-| `repomind watch` | Debounce filesystem changes and refresh proactively |
-| `repomind doctor` | Run actionable diagnostics |
-| `repomind mcp` | Run the local MCP server |
+| `lehraz-atlas init [path]` | Create and populate an index |
+| `lehraz-atlas refresh` | Hash and reparse created or modified files; remove deleted files |
+| `lehraz-atlas status` | Show index, working-tree, freshness, and memory counts |
+| `lehraz-atlas stats` | Show repository intelligence metrics |
+| `lehraz-atlas context "task"` | Retrieve task-specific context |
+| `lehraz-atlas memory add/list/show/remove/validate/stale` | Manage local repository memory |
+| `lehraz-atlas map` | Print a compact repository map |
+| `lehraz-atlas symbol SYMBOL` | Show symbol signatures and locations |
+| `lehraz-atlas callers SYMBOL` | Show statically detected callers |
+| `lehraz-atlas dependencies TARGET` | Show outgoing file or symbol dependencies |
+| `lehraz-atlas impact TARGET` | Estimate direct, indirect, test, route, and UI impact |
+| `lehraz-atlas test-impact [FILES...]` | Build a bounded, evidence-backed test plan for changes |
+| `lehraz-atlas snippets SYMBOL` | Read bounded working-tree snippets |
+| `lehraz-atlas audit [path]` | Generate a deterministic repository audit |
+| `lehraz-atlas watch` | Debounce filesystem changes and refresh proactively |
+| `lehraz-atlas doctor` | Run actionable diagnostics |
+| `lehraz-atlas install-codex` | Install Atlas-first Codex skill and `AGENTS.md` guidance |
+| `lehraz-atlas mcp` | Run the local `lehraz-atlas` MCP server (`atlas_*` tools) |
 
 Optional `.repomind.toml`:
 
@@ -235,9 +238,9 @@ secret_patterns = [".env", ".env.*", "*.pem", "*.key", "credentials*", "secrets*
 Analyze dirty working-tree changes, explicit repository-relative files, or a Git base:
 
 ```bash
-repomind test-impact -C . --format markdown
-repomind test-impact app/services.py frontend/src/api.ts -C . --format json
-repomind test-impact -C . --base main --format json
+lehraz-atlas test-impact -C . --format markdown
+lehraz-atlas test-impact app/services.py frontend/src/api.ts -C . --format json
+lehraz-atlas test-impact -C . --base main --format json
 ```
 
 The report separates discovery, static relationship evidence, recommended command data,
@@ -257,7 +260,7 @@ argument arrays, and repository-relative working directories as data; Lehraz Atl
 those commands or repository test code. A developer or trusted automation must separately review,
 approve, and execute recommendations in an appropriately trusted environment.
 
-Since `2.0.0b12`, RepoMind recognizes Node.js built-in `.mjs` test suites, bounded multiline static
+Since `2.0.0b12`, Lehraz Atlas Free recognizes Node.js built-in `.mjs` test suites, bounded multiline static
 imports, and tightly constrained source-anchored `.json`/`.jsonl` fixture references when the
 optional Tree-sitter backend is active. These relationships remain structural evidence, not
 runtime coverage. Wrapper-based fixture data flow remains unsupported.
@@ -293,14 +296,14 @@ If a changed file has a parser error, unaffected files remain usable. The struct
 
 ## ContextPack
 
-`repomind context` returns a task-aware ContextPack. It includes deterministic intent labels, architecture facts, relevant repository memory, ranked files, primary and related file groups, tests, symbols, relationships, routes, likely modification areas, budget state, freshness state, and provider-neutral metrics.
+`lehraz-atlas context` (or `repomind context`) returns a task-aware ContextPack. It includes deterministic intent labels, architecture facts, relevant repository memory, ranked files, primary and related file groups, tests, symbols, relationships, routes, likely modification areas, budget state, freshness state, and provider-neutral metrics.
 
 ```bash
-repomind context "fix login bug" --budget 1000
-repomind context "fix login bug" --mode minimal
-repomind context "fix login bug" --mode balanced
-repomind context "fix login bug" --mode deep
-repomind context "fix login bug" --level 2 --format json
+lehraz-atlas context "fix login bug" --budget 1000
+lehraz-atlas context "fix login bug" --mode minimal
+lehraz-atlas context "fix login bug" --mode balanced
+lehraz-atlas context "fix login bug" --mode deep
+lehraz-atlas context "fix login bug" --level 2 --format json
 ```
 
 Context modes are approximate presets:
@@ -326,12 +329,12 @@ Automatic memory is conservative. Lehraz Atlas Free persists facts only when the
 Manual memory is explicit and marked `manual`:
 
 ```bash
-repomind memory add --category architecture --source backend/services/payments.py "All payment state transitions go through PaymentService."
-repomind memory list --category architecture --format json
-repomind memory show <key-or-id>
-repomind memory remove <key-or-id>
-repomind memory validate
-repomind memory stale
+lehraz-atlas memory add --category architecture --source backend/services/payments.py "All payment state transitions go through PaymentService."
+lehraz-atlas memory list --category architecture --format json
+lehraz-atlas memory show <key-or-id>
+lehraz-atlas memory remove <key-or-id>
+lehraz-atlas memory validate
+lehraz-atlas memory stale
 ```
 
 Automatic memory can move through freshness states:
@@ -350,8 +353,8 @@ Normal task retrieval includes only relevant `valid` and `manual` memory by defa
 Use `--explain` when you need ranking diagnostics:
 
 ```bash
-repomind context "fix refresh token" --explain --format markdown
-repomind context "fix refresh token" --explain --format json
+lehraz-atlas context "fix refresh token" --explain --format markdown
+lehraz-atlas context "fix refresh token" --explain --format json
 ```
 
 Explanations can include path, symbol, lexical, graph, route, dependency, test, task-intent, Git freshness, and bounded memory signals. Memory influence is intentionally capped below exact source, path, symbol, route, and graph evidence.
@@ -363,10 +366,10 @@ Budget fitting removes lower-priority records first instead of blindly truncatin
 Lehraz Atlas Free stores conservative static relationships for imports, calls, inheritance, routes, and test targets. Relationship confidence is stored with evidence so unresolved or uncertain references do not become invented edges.
 
 ```bash
-repomind callers AuthService.login
-repomind dependencies backend/auth.py
-repomind impact AuthService.login
-repomind snippets AuthService.login
+lehraz-atlas callers AuthService.login
+lehraz-atlas dependencies backend/auth.py
+lehraz-atlas impact AuthService.login
+lehraz-atlas snippets AuthService.login
 ```
 
 Static analysis is intentionally conservative. Dynamic dispatch, reflection, runtime-generated imports, dependency injection, and framework magic may require normal source inspection.
@@ -394,7 +397,13 @@ Additional basic file recognition:
 
 ## MCP Integration
 
-Lehraz Atlas Free can run as a local MCP server for coding agents:
+Lehraz Atlas Free can run as a local MCP server for coding agents. On `2.0.0b14`+, use the Atlas-first server (`lehraz-atlas` exposing 12 `atlas_*` tools):
+
+```powershell
+& "C:\path\to\lehraz-atlas-venv\Scripts\lehraz-atlas.exe" mcp
+```
+
+For `v2.0.0b13` or legacy `repomind_*` integrations, run:
 
 ```powershell
 & "C:\path\to\repomind-venv\Scripts\python.exe" -m repomind mcp
@@ -402,22 +411,21 @@ Lehraz Atlas Free can run as a local MCP server for coding agents:
 
 The MCP server uses stdio transport and exposes status, context, stats, memory, symbol, callers, dependencies, impact, bounded test impact, snippets, refresh, and map tools.
 
-Typical MCP flow:
+Typical Atlas-first MCP flow:
 
-1. Call `repomind_status`.
-2. Call `repomind_context` with `level=1` for the task.
+1. Call `atlas_status` (or legacy `repomind_status`).
+2. Call `atlas_context` with `level=1` for the task (or legacy `repomind_context`).
 3. Inspect actual source before editing.
-4. Use `repomind_memory`, `repomind_symbol`, `repomind_dependencies`, `repomind_callers`, `repomind_impact`, `repomind_test_impact`, or `repomind_snippets` when deeper detail is useful.
+4. Use `atlas_memory`, `atlas_symbol`, `atlas_dependencies`, `atlas_callers`, `atlas_impact`, `atlas_test_impact`, or `atlas_snippets` when deeper detail is useful.
 
-See [docs/MCP.md](docs/MCP.md) for supported client configuration guidance,
-optional integrations, and validation boundaries.
+See [docs/MCP.md](docs/MCP.md) for Codex, Antigravity, GitHub Copilot, VS Code, and Claude Code configuration guidance, legacy compatibility, and validation boundaries.
 
 ## Stats / Metrics
 
-`repomind stats` reports local repository intelligence metrics:
+`lehraz-atlas stats` (or `repomind stats`) reports local repository intelligence metrics:
 
 ```bash
-repomind stats --format json
+lehraz-atlas stats --format json
 ```
 
 Metrics include indexed files, symbols, routes, relationships, memory counts, represented text bytes, estimated repository tokens, token-estimation method, last refresh, and freshness reuse counts.

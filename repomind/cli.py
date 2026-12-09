@@ -463,8 +463,10 @@ def _dispatch(args: argparse.Namespace) -> int:
         print(render_records(run_doctor(root), str(args.format)), end="")
         return 0
     if command == "install-codex":
+        atlas = bool(getattr(args, "_atlas", False))
         root = resolve_repository(Path(args.path), require_index=False)
-        install_result = install_codex(root)
+        install_result = install_codex(root, atlas=atlas)
+        next_cli = "lehraz-atlas" if atlas else "repomind"
         data = {
             "skill": {
                 "path": install_result.skill_path,
@@ -474,7 +476,7 @@ def _dispatch(args: argparse.Namespace) -> int:
                 "path": install_result.agents_path,
                 "action": install_result.agents_action,
             },
-            "next_step": 'Run: repomind context "<task>" --format markdown',
+            "next_step": f'Run: {next_cli} context "<task>" --format markdown',
         }
         print(render_records(data, str(args.format)), end="")
         return 0

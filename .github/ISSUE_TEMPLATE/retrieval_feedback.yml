@@ -12,7 +12,7 @@ body:
     id: task_query
     attributes:
       label: Task/query
-      placeholder: "repomind context \"fix login redirect\" --explain"
+      placeholder: "lehraz-atlas context \"fix login redirect\" --explain"
     validations:
       required: true
   - type: textarea
