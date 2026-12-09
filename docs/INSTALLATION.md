@@ -1,7 +1,7 @@
 # Installation and Lifecycle
 
 Lehraz Atlas Free is formerly RepoMind. The distribution, import module and existing
-commands remain `repomind`; the unpublished Phase 1 candidate adds `lehraz-atlas`.
+commands remain `repomind`; the prepared `2.0.0b14` release candidate (unpublished) adds `lehraz-atlas`.
 Published b13 installation examples below remain historical RepoMind artifacts and
 must use their exact filenames and SHA-256. The candidate is not a PyPI package.
 See [Phase 1 compatibility](LEHRAZ_ATLAS_PHASE1.md).

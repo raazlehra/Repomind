@@ -1,8 +1,10 @@
 # Release Process
 
-The unpublished Lehraz Atlas Free Phase 1 candidate is described in
-[the compatibility plan](LEHRAZ_ATLAS_PHASE1.md). The release records below retain
-the original RepoMind names and hashes. Do not rebuild or replace those assets.
+The prepared Lehraz Atlas Free `2.0.0b14` candidate is documented across
+[the compatibility plan](LEHRAZ_ATLAS_PHASE1.md), [Go intelligence](B14_GO_INTELLIGENCE.md),
+and [configuration intelligence](B14_CONFIG_INTELLIGENCE.md). The historical release
+records below retain their original RepoMind names and hashes. Do not rebuild or
+replace those published assets.
 
 ## Current published public beta: v2.0.0b13 (2026-11-15)
 

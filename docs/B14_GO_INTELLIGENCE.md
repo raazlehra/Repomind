@@ -1,8 +1,9 @@
-# b14 Stage A: local Go intelligence
+# Local Go Intelligence (`2.0.0b14` Stage A)
 
-This unpublished implementation builds on the merged Lehraz Atlas compatibility
-work. It does not publish b14, begin Stage B configuration intelligence, introduce
-Pro features, change package/storage identities or edit client registrations.
+This feature area integrates into the prepared **`2.0.0b14` release candidate** (alongside
+Atlas-first CLI/MCP compatibility and Stage B configuration intelligence; unpublished until
+release approval). It does not introduce Pro features, change package/storage identities, or
+edit existing client registrations.
 
 ## Supported evidence
 
@@ -102,6 +103,6 @@ Existing file IDs, creation metadata, manual memory and non-Go parsing are retai
 
 Go workspace fixtures and additive pinned Chi expectations are included in the
 source distribution. Historical b13 receipts remain unchanged; new Go-positive
-expectations are separate from the b13 unsupported controls. HTTPX/Hono and the
-existing JSON/JSONL negatives remain regression gates. Publication approval is
-separate from accepting this Stage A implementation.
+expectations are stored separately from the b13 unsupported controls. HTTPX/Hono and the
+existing JSON/JSONL negatives remain regression gates. Publication approval remains
+separate and requires explicit owner authorization.
