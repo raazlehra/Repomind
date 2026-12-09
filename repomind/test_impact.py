@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Literal
 
+from repomind.config_analysis import is_config_path
 from repomind.database import IndexDatabase
 from repomind.git import _run_git, passive_git_command, passive_git_environment
 from repomind.go_analysis import load_go_analysis
@@ -1799,6 +1800,7 @@ def _bounded_dependents(
     seen_ids = set(direct_ids)
     indirect_edges = 0
     go_traversal = is_go_path(target_path)
+    config_traversal = is_config_path(target_path)
     while cursor < len(queue):
         file_id, depth = queue[cursor]
         cursor += 1
@@ -1806,8 +1808,10 @@ def _bounded_dependents(
             graph.mark("max_graph_nodes")
             break
         # Go imports represent whole packages, so follow transitive package tests
-        # up to the existing request budgets. Preserve other languages' depth.
-        if (depth >= 1 and not go_traversal) or graph.nodes_visited >= limits.max_graph_nodes:
+        # up to the existing request budgets. Config targets allow one intermediate
+        # config->source hop before test discovery. Preserve other languages' depth.
+        max_non_go_depth = 2 if config_traversal else 1
+        if (depth >= max_non_go_depth and not go_traversal) or graph.nodes_visited >= limits.max_graph_nodes:
             continue
         if max_nodes is not None and target_nodes >= max_nodes:
             graph.fair_quota_reached = True

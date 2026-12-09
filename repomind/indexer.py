@@ -9,6 +9,7 @@ from pathlib import Path
 
 from repomind.architecture import detect_architecture
 from repomind.config import Config
+from repomind.config_analysis import CONFIG_META_KEY, config_graph_needs_refresh, is_config_path
 from repomind.database import (
     INDEX_DIRECTORY,
     INDEX_FILENAME,
@@ -111,14 +112,29 @@ class Indexer:
         metadata_only: list[str] = []
         hashes: dict[str, str] = {}
         go_refresh = any(is_go_path(path) for path in indexed) and go_graph_needs_refresh(database)
+        has_indexed_configs = any(is_config_path(path) for path in indexed)
+        config_refresh = has_indexed_configs and config_graph_needs_refresh(database)
+        config_reader_upgrade = has_indexed_configs and database.get_meta(CONFIG_META_KEY) is None
         for path in set(scanned) & set(indexed):
             current = scanned[path]
             previous = indexed[path]
             digest = hash_file(current.absolute_path)
             hashes[path] = digest
-            if digest != str(previous["content_hash"]) or (
-                is_go_path(path)
-                and (go_refresh or not str(previous["summary"]).startswith(GO_REVISION))
+            if (
+                digest != str(previous["content_hash"])
+                or (
+                    is_go_path(path)
+                    and (go_refresh or not str(previous["summary"]).startswith(GO_REVISION))
+                )
+                or (
+                    is_config_path(path)
+                    and (config_refresh or config_reader_upgrade)
+                )
+                or (
+                    config_reader_upgrade
+                    and str(previous["language"])
+                    in {"python", "javascript", "typescript", "jsx", "tsx"}
+                )
             ):
                 modified.add(path)
             elif current.size != int(previous["size"]) or current.mtime_ns != int(
@@ -161,8 +177,15 @@ class Indexer:
         with IndexDatabase(self.root) as database:
             detection = self.detect_changes(database)
             changes = detection.changes
-            to_parse = [*changes.created, *changes.modified,
-                        *(new for old, new in changes.renamed if is_go_path(old) or is_go_path(new))]
+            to_parse = [
+                *changes.created,
+                *changes.modified,
+                *(
+                    new
+                    for old, new in changes.renamed
+                    if is_go_path(old) or is_go_path(new) or is_config_path(old) or is_config_path(new)
+                ),
+            ]
             with database.transaction():
                 for old, new in changes.renamed:
                     database.rename_file(old, detection.scanned[new])

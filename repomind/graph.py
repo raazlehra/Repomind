@@ -5,6 +5,7 @@ import sqlite3
 from collections.abc import Iterable
 from pathlib import PurePosixPath
 
+from repomind.config_analysis import ConfigTopology
 from repomind.database import IndexDatabase
 from repomind.go_analysis import GoTopology
 
@@ -90,7 +91,8 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
         by_name.setdefault(str(symbol["name"]), []).append(symbol)
 
     for reference in connection.execute('SELECT * FROM "references"'):
-        if str(reference["kind"]).startswith("go-"):
+        ref_kind = str(reference["kind"])
+        if ref_kind.startswith("go-") or ref_kind.startswith("config-"):
             continue
         source_file_id = int(reference["file_id"])
         target_text = str(reference["target"])
@@ -149,6 +151,12 @@ def rebuild_dependency_graph(database: IndexDatabase) -> None:
     for source_id, target_id, kind, confidence, evidence in go_edges:
         _insert_dependency(connection, source_id, target_id, None, None, kind, confidence, evidence)
     go.save(len(go_edges))
+
+    config_topology = ConfigTopology(database)
+    config_edges = config_topology.edges()
+    for source_id, target_id, kind, confidence, evidence in config_edges:
+        _insert_dependency(connection, source_id, target_id, None, None, kind, confidence, evidence)
+    config_topology.save(len(config_edges))
 
 
 def _resolve_module(

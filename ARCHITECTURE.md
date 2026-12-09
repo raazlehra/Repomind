@@ -58,6 +58,10 @@ parse(path, relative_path, source) -> ParseResult
 - Go uses a bounded header/manifest extractor and local package resolver; declarations
   and imports remain compact stored evidence. Unqualified syntax, build constraints
   and unresolved ownership remain explicit. See [Go limits](docs/B14_GO_INTELLIGENCE.md).
+- Configuration files (`.json`, `.jsonl`, `.yaml`, `.yml`, `.toml`, `.xml`) use
+  bounded stdlib/safe-subset extraction and explicit allowlisted keys, paired with
+  source-anchored Python and JS/TS readers; DTDs, YAML tags/anchors/aliases, and
+  secrets remain excluded. See [Config intelligence](docs/B14_CONFIG_INTELLIGENCE.md).
 - Java/Rust/C#/C/C++ use a shallow fallback extractor.
 - Configuration and documentation retain only file metadata and a summary, except
   bounded `go.mod`/`go.work` relationship extraction in Stage A.
